@@ -305,10 +305,26 @@ instructions**, which are the steps that make the context load and the commands 
 part of the repository. A recovery step for a failed import has no human procedure to belong to;
 moving it out would leave a file that says the right things and cannot reach them.
 
+**Routing names where a kind of decision is written, never where each one is.** The repository's
+design decisions are in `ARCHITECTURE.md`, a unit's reasons in its doc comment and beside the lines
+they explain, a configured value's at the configuration, and what a consumer needs in `docs/`. An
+agent told that much finds any of them, so making a decision adds nothing to `CLAUDE.md`. An entry
+per decision does not stay a pointer: it takes on the gist of what it points at, which makes it a
+second copy that nothing keeps in step with the first, and the file grows with every change. The
+one list routing keeps is the handful of rules a repository is asked to break most often, a
+sentence each — the rule, and where it is written. rak200/workflow#216
+
 **The reason for a configured decision goes at the configuration**, as a comment beside the line it
 explains. A reader who is about to change a threshold, disable a fixer or flip a compiler flag is
 looking at that file, not at a document — and a reason that travels with the value cannot fall
 out of step with it.
+
+**Nothing checks any of this.** A `CLAUDE.md` is not a seed, so nothing grades it once it exists,
+and the steps that do open it read it for links and secrets, never for what it says. No step can
+tell an entry that routes from one that restates, or say which configured value needed its reason
+beside it, so these rules bind whoever writes next — and review sees a new entry in a diff about
+something else, not in the file it is adding to. One sign is cheap to look for by hand: a comment
+that cites `CLAUDE.md` as the source of a rule has put the rule there. rak200/workflow#216
 
 ## Repository hygiene
 
