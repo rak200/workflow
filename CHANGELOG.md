@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.18.62](https://github.com/rak200/workflow/compare/0.18.61...0.18.62) (2026-11-28)
+
+
+### Documentation
+
+* a CLAUDE.md routes to where a kind of decision is written, not to each one ([#217](https://github.com/rak200/workflow/issues/217)) ([da893c2](https://github.com/rak200/workflow/commit/da893c2659ff566566fa8ee17ec22c10dd15639b))
+* two steps grade the blame-ignore file, and neither checks what an entry records ([#220](https://github.com/rak200/workflow/issues/220)) ([6779b2b](https://github.com/rak200/workflow/commit/6779b2bd1acbacbbd65666b0f609948d8b38100f))
+
 ## [0.18.61](https://github.com/rak200/workflow/compare/0.18.60...0.18.61) (2026-10-04)
 
 
