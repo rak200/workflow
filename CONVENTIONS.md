@@ -361,12 +361,16 @@ that cites `CLAUDE.md` as the source of a rule has put the rule there. rak200/wo
 - **Bulk reformatting commits are recorded in `.git-blame-ignore-revs`** so `git blame` skips
   them — by a second pull request once the reformat merges, since the squash SHA does not exist
   before it. GitHub honours the file automatically; enable it locally with
-  `git config blame.ignoreRevsFile .git-blame-ignore-revs`. **Only the header is checked**:
-  `seeds.tsv` grades the file `prefix:4`, so conformance reaches the four seeded lines and nothing
-  below them. Nothing verifies that an entry resolves to a commit, and **a wrong SHA is silent** —
-  through `--ignore-revs-file` `git blame` skips an unresolvable revision without a word, where
-  `--ignore-rev` on the command line is fatal, so a dead entry reads exactly like a live one.
-  rak200/workflow#70
+  `git config blame.ignoreRevsFile .git-blame-ignore-revs`. **Two steps grade the file, and
+  neither reaches what the rule asks.** `seeds.tsv` grades it `prefix:4`, so conformance compares
+  the four seeded lines, and a step of its own asserts that every entry below them is a full
+  40-character object name that names a commit in the repository. It asserts both because the two
+  mistakes fail in opposite directions: an abbreviated entry is fatal to the whole `git blame` run,
+  while **a wrong full SHA is silent** — through `--ignore-revs-file` `git blame` skips an
+  unresolvable revision without a word, where `--ignore-rev` on the command line is fatal, so a
+  dead entry reads exactly like a live one. Whether an entry is a bulk reformat, and whether a
+  reformat that happened was recorded at all, nothing checks. rak200/workflow#70, rak200/.github#77,
+  rak200/workflow#219
 - **Lockfiles follow the artifact, not the language.** An *application* commits its lockfile; a
   *library* does not, and resolves fresh against its constraints. (PHP libraries omit
   `composer.lock`; JS/TS libraries commit `package-lock.json` — the taxonomy is Layer 1, the
