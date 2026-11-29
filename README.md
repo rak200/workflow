@@ -29,6 +29,13 @@ repository's own CI. Nothing here tracks a moving target, and nothing pushes int
 real execution, once silently — so a change there is finished when the steps have been executed,
 not when they read well.
 
+**A script's executable bit lives in the index, and nothing checks it.** Under `core.fileMode=false`,
+which `git init` and `git clone` set wherever the filesystem cannot hold the bit, `git add` records a
+new file as `100644` whatever its mode on disk, and only `git update-index --chmod=+x` records it
+executable. Every script in the table arrived without it, and a command that calls one by path
+fails with `Permission denied` wherever the bit is honoured. In `new-repo.sh`, that failure lands at
+the settings step, after the repository already exists.
+
 The GitHub-native half — reusable CI workflows, ruleset JSON, community health files — lives in
 **[rak200/.github](https://github.com/rak200/.github)**, because GitHub reads those from a
 repository of that exact name and nothing else can substitute for it.
