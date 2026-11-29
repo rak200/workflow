@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.63](https://github.com/rak200/workflow/compare/0.18.62...0.18.63) (2026-11-29)
+
+
+### Bug Fixes
+
+* the settings scripts are executable, as everything that calls them assumes ([#222](https://github.com/rak200/workflow/issues/222)) ([c6c02ef](https://github.com/rak200/workflow/commit/c6c02ef96da97ee201a535ab9c64ebffc28827b0))
+
 ## [0.18.62](https://github.com/rak200/workflow/compare/0.18.61...0.18.62) (2026-11-28)
 
 
