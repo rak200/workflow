@@ -362,4 +362,32 @@ target — a maintenance branch such as `release/1.x` — and they are exactly t
 quietly here. The rename API also **404s on a repository with no commits**, so it is a remedy for
 an existing repo and never part of scaffolding (`REPOSITORY.md` §1.1 step 4).
 
+## 13. A script fails with `Permission denied`, or git ignores a hook
+
+The file was committed without its executable bit, and the bit lives in the index rather than on
+disk. Under `core.fileMode=false`, which `git init` and `git clone` set wherever the filesystem
+cannot hold the bit, as on Windows, `git add` records a new file as `100644` whatever its mode on
+disk. `chmod` changes the disk and not the index, so on such a clone it records nothing.
+
+It shows in three places:
+
+- A script called by path fails with `Permission denied` wherever the bit is honoured. In
+  `new-repo.sh` that failure lands at the settings step, after the repository already exists.
+- git does not run the hook, and says so only in a hint: *The '.githooks/pre-push' hook was ignored
+  because it's not set as executable*. The local `gitleaks` pass is then skipped.
+- On a pull request, the step *Every file that opens with a shebang is executable* fails and names
+  the file.
+
+Record the bit in the index, and commit the change:
+
+```bash
+git ls-files -s <path>               # 100644: the bit is not recorded
+git update-index --chmod=+x <path>
+git ls-files -s <path>               # 100755
+```
+
+The step reads tracked regular files that open with `#!`, and reads them in that direction only: a
+file committed executable without a shebang may be a binary that needs none.
+rak200/.github#170, rak200/workflow#221
+
 ---
