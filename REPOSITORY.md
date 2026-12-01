@@ -222,7 +222,30 @@ gh api "repos/rak200/<repo>/issues?state=all&per_page=100" \
   --jq '[.[]|select(.labels|length>0)|{n:.number,labels:[.labels[].name]}]'
 ```
 
-An empty result means the sweep costs nothing. Anything else is a decision, not a step.
+**An existing repository skips the sweep and reaches its end state label by label.** That needs no
+decision for any label the canonical set declares, and it leaves every issue and pull request its
+labels:
+
+- **a canonical label that exists is edited in place** to its canonical colour and description,
+  which is how `bug`, `duplicate` and `wontfix` stay on the issues that carry them, and **one that
+  exists under an alias is renamed from it**, as `enhancement` is into `feature`;
+- **a canonical label that does not exist is created**;
+- **a stock label outside the canonical set is deleted** when the check above finds nothing
+  carrying it.
+
+```bash
+gh api -X PATCH "repos/rak200/<repo>/labels/<label or alias>" \
+  -f new_name=<label> -f color=<colour> -f description=<description>
+gh api -X POST "repos/rak200/<repo>/labels" \
+  -f name=<label> -f color=<colour> -f description=<description>
+gh api -X DELETE "repos/rak200/<repo>/labels/<stock label>"    # a space in the name is %20
+```
+
+That leaves one decision: a stock label outside the canonical set that something carries, such as
+`good first issue` on an open issue. rak200/http-input#1 carried `bug`, and the labels ended where
+the sweep would have left them, the nine canonical ones by name, colour and description, with the
+issue still carrying `bug`. `new-repo.sh` never reads `aliases`, which costs nothing where no label
+is carried yet. rak200/workflow#221
 
 **7. Rulesets — after step 4, never before.**
 
@@ -442,6 +465,29 @@ Bootstrap from **committed state**. A "version ahead of tag" on `utils` turned o
 uncommitted working-tree edit, and an in-flight `release/4.5.0` branch was bumping the very pin the
 bootstrap drops.
 
+**A release committed but never tagged is tagged before the manifest is seeded**, at the commit
+that released it. On rak200/http-input the last tag was `0.4.0` and the tip of `master` was the
+0.4.1 release: its commit said so, `CHANGELOG.md` dated a `## [0.4.1]` section, and `composer.json`
+carried `"version": "0.4.1"`. Seeded at `0.4.0`, the manifest would have left a 0.4.1 in the
+changelog with no tag behind it, and the next release would have cut a second 0.4.1 from a
+different commit, under a second `## [0.4.1]`. The tag went on the release commit before the
+onboarding pull request merged, and the manifest was seeded at it:
+
+```bash
+gh api -X POST repos/rak200/<repo>/git/refs -f ref=refs/tags/0.4.1 -f sha=<release commit>
+git ls-remote --tags https://github.com/rak200/<repo>    # read back, anonymously
+printf '{ ".": "0.4.1" }\n' > .release-please-manifest.json
+```
+
+The first `release` run logged `looking for tagName: 0.4.1` and *No user facing commits found since
+6170911…*, and opened no Release PR. **The tag comes first.** With the manifest at a version no tag
+carries, `release-please` finds no release at that version, which is the state in which it takes
+the version from `initial-version`, and `0.1.0` is already a tag. That branch was not run. Step 8
+says a tag typed by hand is what the versioning policy exists to prevent, and this one is not that:
+it records a release that already happened instead of choosing one. It is the `utils` case above
+with the cause reversed, the same version ahead of the tag, released in everything but the tag
+rather than never committed. rak200/workflow#221
+
 > **The tag format and the first version are what a release automation gets wrong silently**,
 > because nothing anywhere rejects a well-formed wrong version. Two defaults, both measured on
 > `rak200/ui`, the first release this pipeline cut from zero: a manifest at `0.0.0` plus
@@ -467,7 +513,8 @@ revisions. Restore the tail after the loop, or skip the row and splice:
 } > .git-blame-ignore-revs.new && mv .git-blame-ignore-revs.new .git-blame-ignore-revs
 ```
 
-**The label sweep needs the check in step 6.** A new repository has nothing to lose; this one might.
+**The label sweep gives way to editing in place**, which step 6 carries for an existing repository.
+A new repository has nothing to lose; this one might.
 
 **Rulesets come after the onboarding PR merges, not before it.** The branch ruleset requires
 `ci / gate`, and that check does not exist until the pipeline the PR introduces has run on the
