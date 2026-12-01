@@ -419,6 +419,31 @@ by hand.
 > into step 3, and nothing re-read the body — **a cross-reference is a claim about another section,
 > and nothing grades it.**
 
+**Step 5 runs in two halves, and the first comes before anything merges.** At the start of the
+adoption, before the first pull request it opens is merged, write the repository object of
+`settings.tsv` alone, which holds the merge settings, and read it back:
+
+```bash
+scripts/apply-settings.sh --object . rak200/<repo>
+scripts/audit-settings.sh --object . <repo>
+```
+
+Step 5 says what GitHub's default squash does to `release-please`. Before step 5 a pull request can
+also merge as a merge commit, and both reach the changelog. rak200/sql-builder merged two of the
+pull requests that prepared its adoption as merge commits, and its 0.14.0 changelog lists one of
+those fixes twice, under the merge commit and again under the commit it merged. On
+rak200/http-input step 5 ran before the onboarding pull request merged, and that squash carried the
+pull request's body, as every later one does.
+
+The rest waits for the onboarding pull request to merge, and then the whole step runs as §1.1
+writes it, the first half again included, which changes nothing. **`sha_pinning_required` is what
+it waits for.** rak200/http-input, rak200/collections and rak200/sql-builder all pinned their
+actions by tag before adopting, and the setting fails every job of such a workflow at `Set up job`,
+with the message step 5 quotes. Until the onboarding pull request replaces those workflows, they
+are what every other pull request of the adoption runs. The halves follow objects rather than
+fields because the PUT that writes an object replaces all of it, so `sha_pinning_required` cannot
+be written apart from the rest of the Actions policy. rak200/workflow#221
+
 #### Bootstrapping `release-please` on a repo that already has tags
 
 **Seed `.release-please-manifest.json` at the last tagged version. Never `bootstrap-sha`.**
