@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.64](https://github.com/rak200/workflow/compare/0.18.63...0.18.64) (2026-12-01)
+
+
+### Documentation
+
+* what to do when a script arrives without its executable bit ([#225](https://github.com/rak200/workflow/issues/225)) ([a460cab](https://github.com/rak200/workflow/commit/a460cab2e1188776cb8faa5cf7723e46d8816f0e))
+
 ## [0.18.63](https://github.com/rak200/workflow/compare/0.18.62...0.18.63) (2026-11-29)
 
 
