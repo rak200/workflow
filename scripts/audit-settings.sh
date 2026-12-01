@@ -2,8 +2,9 @@
 #
 # audit-settings.sh — compare the account's platform state with scripts/settings.tsv.
 #
-#   scripts/audit-settings.sh              # every repository in the account
-#   scripts/audit-settings.sh <name>...    # only these
+#   scripts/audit-settings.sh                              # every repository in the account
+#   scripts/audit-settings.sh <name>...                    # only these
+#   scripts/audit-settings.sh --object <object> <name>...  # only that object of settings.tsv
 #
 # This asks the question a read-back cannot: not *did the write I made take effect*, which
 # non-negotiable 1 already covers, but *is there a write nobody made*. The two settings that
@@ -21,13 +22,30 @@
 # presence and enforcement, never field by field. Anything set at the account level rather than the
 # repository's. And a repository the token cannot see, which is the one failure it reports as a
 # repository rather than as a setting.
+#
+# `--object` reads only the objects it names, and can be given more than once. It is the read-back
+# of `apply-settings.sh --object`, for the half of an existing repository's adoption that writes
+# the merge settings before anything merges. It reads no ruleset either, since a ruleset is not an
+# object of the manifest, and its last line names what it left out: a reader cannot tell a silent
+# skip from a passing check. rak200/workflow#221
 
 set -euo pipefail
 
 OWNER=rak200
 
+usage() { echo "usage: $0 [--object <object>]... [<name>...]" >&2; exit 64; }
+
 MANIFEST="$(cd "$(dirname "$0")" && pwd)/settings.tsv"
 [ -f "$MANIFEST" ] || { echo "no manifest at $MANIFEST" >&2; exit 1; }
+
+ONLY=''
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --object) [ $# -ge 2 ] || usage; ONLY+="$2"$'\n'; shift 2 ;;
+    -*) usage ;;
+    *) break ;;
+  esac
+done
 
 if [ $# -gt 0 ]; then
   REPOS=$(printf '%s\n' "$@")
@@ -38,7 +56,7 @@ else
     --json name,isFork --jq '.[] | select(.isFork | not) | .name' | sort)
 fi
 
-MANIFEST="$MANIFEST" OWNER="$OWNER" REPOS="$REPOS" python3 - <<'PY'
+MANIFEST="$MANIFEST" OWNER="$OWNER" REPOS="$REPOS" ONLY="$ONLY" python3 - <<'PY'
 import json
 import os
 import subprocess
@@ -59,6 +77,20 @@ objects = []
 for obj, *_ in rows:
     if obj not in objects:
         objects.append(obj)
+
+# A name the manifest does not declare would select nothing, and a sweep of nothing reports no
+# divergence — the same line a clean repository earns.
+only = [o for o in os.environ['ONLY'].split('\n') if o]
+unknown = [o for o in only if o not in objects]
+if unknown:
+    print(f'settings.tsv declares no object {", ".join(map(repr, unknown))}; '
+          f'it declares: {" ".join(objects)}', file=sys.stderr)
+    sys.exit(64)
+skipped = []
+if only:
+    skipped = [repr(o) for o in objects if o not in only] + ['the rulesets']
+    objects = [o for o in objects if o in only]
+    rows = [r for r in rows if r[0] in objects]
 
 
 def api(path):
@@ -113,16 +145,19 @@ for name in repos:
             if got != want:
                 lines.append(f'    {field}: {got}, declared {want}')
 
-    rulesets = api(f'repos/{owner}/{name}/rulesets')
-    if rulesets is None:
-        lines.append('    rulesets: cannot be read')
-    else:
-        for target in ('branch', 'tag'):
-            match = [r for r in rulesets if r.get('target') == target]
-            if not match:
-                lines.append(f'    rulesets: no {target} ruleset')
-            elif any(r.get('enforcement') != 'active' for r in match):
-                lines.append(f'    rulesets: the {target} ruleset is not active')
+    # A ruleset is not an object of the manifest, so `--object` leaves the rulesets unread, and the
+    # last line says so.
+    if not only:
+        rulesets = api(f'repos/{owner}/{name}/rulesets')
+        if rulesets is None:
+            lines.append('    rulesets: cannot be read')
+        else:
+            for target in ('branch', 'tag'):
+                match = [r for r in rulesets if r.get('target') == target]
+                if not match:
+                    lines.append(f'    rulesets: no {target} ruleset')
+                elif any(r.get('enforcement') != 'active' for r in match):
+                    lines.append(f'    rulesets: the {target} ruleset is not active')
 
     if lines or notes:
         # Whether the repository was ever onboarded is context, never an excuse: the settings
@@ -135,8 +170,11 @@ for name in repos:
             unreadable.append(name)
 
 print()
+scope = f' in {", ".join(map(repr, objects))}' if only else ''
 print(f'{len(repos)} repositor{"y" if len(repos) == 1 else "ies"} read against '
-      f'{len(rows)} declared setting(s): {findings or "no"} divergence(s)')
+      f'{len(rows)} declared setting(s){scope}: {findings or "no"} divergence(s)')
+if skipped:
+    print(f'not read, because --object named other objects: {", ".join(skipped)}')
 if unreadable:
     print(f'unreadable, so unaudited rather than clean: {", ".join(sorted(set(unreadable)))}')
 sys.exit(1 if findings else 0)
