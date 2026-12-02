@@ -130,6 +130,9 @@ job, with the same action pins and the same `setup-php` inputs. Medians, with th
 | Both, the wait in a step (e2) | 21 s (20–24) | 12 s (7–14) |
 | Both, the compose stack's 5 s health checks (e1) | 34 s (33–43) | 23 s (17–29) |
 | A whole database job (e3) | 37 s (31–44) | 12–14 s |
+| The same job without databases (e4) | 20 s (19–25) | — |
+| The same job, engines started by its first step (e4) | 28 s (25–32) | 0 s |
+| The same job, services (e4) | 35 s (29–46) | 11 s (7–13) |
 
 - **The runner's backoff sets the wait, not the engine.** MariaDB is ready about 5 s after its
   container starts, because its entrypoint initialises behind a temporary server and then starts
@@ -144,20 +147,24 @@ job, with the same action pins and the same `setup-php` inputs. Medians, with th
   latency (e3). Its price is runner time: about 37 s a run.
 - **That job must share the matrix's Composer cache.** `composer install` took 66 s cold and 10 s
   warm.
-- **Services inside the matrix would put their 12 to 14 s on the gate's path**, because the runner
-  starts them before the first step. That follows from the measurements above. It has not been run
-  inside a copy of the matrix job.
+- **Inside a job that already exists, the databases add 15 s as services, and 8 s when the job's
+  first step starts them** (e4). Services start before the first step, and nothing overlaps them. A
+  step running `docker run -d` in the background returns at once, and the engines come up during
+  checkout, setup and install. What it still costs is contention: each later step runs about a
+  second slower. Carried over to sql-builder's `PHP 8.4` job, that would be about 15 s or 8 s on the
+  gate's path. That job was not run with them, so these are estimates, not measurements of it.
 - **The rest is small:** pulls take 3 to 4 s, the queue was 2 s with thirty jobs at once, the suite
   runs in under a second, and an autocommit insert costs about 0.25 ms, which leaves data on `tmpfs`
   little to win.
-- **No failure in 63 jobs so far was anything but a test's.** That is a first count, not a rate.
+- **No failure in 79 jobs so far was anything but a test's.** That is a first count, not a rate.
 
 Each experiment's method, numbers and raw records are in the lab:
 [e1](https://github.com/rak200/pipeline-lab/blob/master/results/e1-startup.md),
-[e2](https://github.com/rak200/pipeline-lab/blob/master/results/e2-readiness.md) and
-[e3](https://github.com/rak200/pipeline-lab/blob/master/results/e3-database-job.md).
+[e2](https://github.com/rak200/pipeline-lab/blob/master/results/e2-readiness.md),
+[e3](https://github.com/rak200/pipeline-lab/blob/master/results/e3-database-job.md) and
+[e4](https://github.com/rak200/pipeline-lab/blob/master/results/e4-docker-run.md).
 
-**Still to measure.** _Updated 2026-12-02: what e1 to e3 measured moved to the block above._ Each of
+**Still to measure.** _Updated 2026-12-02: what e1 to e4 measured moved to the block above._ Each of
 these can be read off the jobs API, which reports the start and end of every step.
 
 - **For every option that runs in CI (1, 2 and 4):**
@@ -172,18 +179,17 @@ these can be read off the jobs API, which reports the start and end of every ste
   after the merge is wasted. Outside the required check it may carry a `paths:` filter, so the saving
   is the share of pull requests that do not touch `src/`; many of the recent ones are Dependabot's and
   release-please's.
-- **Option 2:** services inside a copy of the matrix job, to confirm the 12 to 14 s on the path.
-  `mutation` with the database cases, because every mutant those cases cover runs them. And since the
-  variant blocks, a spurious failure is a stuck pull request, which makes the rate of those the
-  measurement that decides.
+- **Option 2:** the databases inside a copy of the matrix job itself, to confirm e4's 15 s and 8 s
+  there. `mutation` with the database cases, because every mutant those cases cover runs them. And
+  since the variant blocks, a spurious failure is a stuck pull request, which makes the rate of those
+  the measurement that decides.
 - **Option 3:** nothing in CI. On a developer's machine: the time to healthy, cold and warm, the
   containers' memory and the suite's time. Its real cost is not in minutes but in the time to
   detection, and the `$N` binding reached 0.14.1.
 - **Option 4:** in CI, the same as option 2. Locally, every `composer test` pays the start, unless the
   containers are reused between runs.
-- **Optimisations worth measuring:** a step that starts the containers itself (`docker run -d`), so
-  that they come up during `composer install` instead of before the first step; data on `tmpfs` with
-  durability off; one PHP version for the database job. A service accepts `options`, the flags of
+- **Optimisations worth measuring:** data on `tmpfs` with durability off; one PHP version for the
+  database job. A service accepts `options`, the flags of
   `docker create`, so `--tmpfs` is available. As far as known it cannot change the server's command,
   which is for the lab to confirm.
 
@@ -263,11 +269,19 @@ lab is archived, not deleted (`REPOSITORY.md` §2).
 6. **The lab's visibility.** A public repository measures the runner sql-builder gets, at no cost. A
    private one measures what the private application would get, and spends the account's minutes.
    The deciding numbers may need both.
-7. **Where the databases go.** A job beside the matrix adds nothing to the gate's latency, and costs
-   about 37 s of runner time a run, which is a whole minute on a private repository. Services inside
-   an existing job, switched on by an empty image, cost no extra checkout or install, but put their 12
-   to 14 s on the gate's path. The exception would be a step that starts the containers itself, so
-   that they come up during `composer install`, and that has not been measured yet.
+7. **Where the databases go.** Each placement now has a number (e3, e4):
+
+   | Placement | Added to the gate's path | Added runner time per run |
+   | --- | --- | --- |
+   | A job beside the matrix | nothing (37 s against 88 s) | about 37 s, a whole minute on a private repository |
+   | Inside an existing job, started by a step | about 8 s | about 8 s, often no extra billed minute |
+   | Inside an existing job, as services | about 15 s | about 15 s |
+
+   The job beside the matrix wins on latency, which is the cost that counts on a public repository,
+   whose minutes are free. Starting the engines from a step inside an existing job wins on minutes,
+   which is what a private repository pays. Services lose to the step on both counts. What they keep
+   is a declaration the runner manages, where the step is a script; either can be switched by an
+   input.
 
 ## Decision
 
@@ -278,7 +292,7 @@ _Pending._
 _Revised 2026-12-02: the measuring moved from a pilot in sql-builder to the lab._
 
 1. **The lab** measures what *What it costs* lists, runs the canaries and tries the alternatives. Its
-   numbers come back to this proposal before it is decided. _Under way: e1 to e3 were measured on
+   numbers come back to this proposal before it is decided. _Under way: e1 to e4 were measured on
    2026-12-02, and their numbers are in *What it costs*._
 2. This proposal is decided on them.
 3. **rak200/.github.** `php.yml` gains the database job behind its input, and `gate` gains its rule
