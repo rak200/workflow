@@ -7,17 +7,17 @@
 
 No repository on the baseline can run a statement against MariaDB or PostgreSQL in CI. The shared PHP
 pipeline, `rak200/.github`'s `php.yml`, starts no database, so SQLite in memory is the only engine a
-test can reach. Two of the four defects rak200/sql-builder#22 measured on devr's compose stack cannot
-show there at all:
+test can reach. Two of the four defects rak200/sql-builder#22 measured against real MariaDB and
+PostgreSQL servers cannot show there at all:
 
 - **`$N` binds NULL.** sql-builder's Postgres binder emits `$1`, `$2`, …, which PDO does not recognise.
   Under native prepares every value binds as NULL, with no error (rak200/sql-builder#28). It takes
   PostgreSQL to show it.
 - **Named reuse fails** on MariaDB with native prepares (`HY093`). It takes MariaDB to show it.
 
-The binder was still there in 0.14.1, and it was found by hand, while measuring devr's RFC 0001
-(prepared statements). That RFC's Decision now waits on a sql-builder release that carries
-"statements executed against MariaDB and PostgreSQL rather than SQLite alone", and
+The binder was still there in 0.14.1, and it was found by hand, while a private application
+measured its RFC 0001 (prepared statements). That RFC's Decision now waits on a sql-builder release
+that carries "statements executed against MariaDB and PostgreSQL rather than SQLite alone", and
 rak200/sql-builder#30 lays out where those could run.
 
 **A repository cannot add a database itself**, and the rule that says so is this repository's, which
@@ -27,8 +27,9 @@ exists only when some variant passes it. And the extensions are a literal, `mbst
 per-repository route, because `setup-php` runs before any repository file is read (`REPOSITORY.md`
 §1.3).
 
-This proposal is a **daughter of devr's RFC 0001 — Prepared statements**, whose Decision requires
-these tests.
+This proposal is a **daughter of a private application's RFC 0001 — Prepared statements**, whose
+Decision requires these tests. The mother is not public, so it is cited by number alone, as
+`CONVENTIONS.md` §Repository hygiene requires.
 
 ## Study
 
@@ -49,10 +50,10 @@ Read at `php.yml@2.20.1`, the tag sql-builder pins:
   PostgreSQL in both prepare modes, named reuse on MariaDB in both, and rak200/sql-builder#29's once it
   settles what a statement should do. The quoting case runs on SQLite, and rak200/sql-builder#26
   already adds its integration test there.
-- **devr, once it has tests.** The version guard devr plans for `DataBase::connect()` checks
-  `PDO::ATTR_SERVER_VERSION`, which only a real server reports, and `execute()` and RFC 0010's
-  migrations render per dialect. devr has no suite and no CI yet, so this consumer is in prospect, not
-  in hand.
+- **A private application, once it has tests.** The version guard it plans for its database
+  connection checks `PDO::ATTR_SERVER_VERSION`, which only a real server reports, and its prepared
+  statements and migrations render per dialect. It has no suite and no CI yet, so this consumer is in
+  prospect, not in hand.
 
 ### How a database reaches a job
 
@@ -115,9 +116,10 @@ library that executes SQL is one.
 ### Open questions
 
 1. **Engines and versions.** One MariaDB and one PostgreSQL, or a floor and a current version of
-   each? devr's compose runs `mariadb:11.8` and `postgres:17`. sql-builder's dialects split at MariaDB
-   10.5 and PostgreSQL 15, so a floor version would exercise the base dialects too. No consumer
-   targets MySQL itself: sql-builder maps a `mysql:` DSN to its MariaDB dialects.
+   each? The stack rak200/sql-builder#22 was measured on runs `mariadb:11.8` and `postgres:17`.
+   sql-builder's dialects split at MariaDB 10.5 and PostgreSQL 15, so a floor version would exercise
+   the base dialects too. No consumer targets MySQL itself: sql-builder maps a `mysql:` DSN to its
+   MariaDB dialects.
 2. **The DSN contract.** The variable names the job exports and the cases read, the same in every
    consumer.
 3. **The skip rule.** PHPUnit's `failOnSkipped` fails every skip, including ones that have nothing to
@@ -145,4 +147,4 @@ _Pending._
 5. **rak200/sql-builder** moves to the variant and deletes the pilot's workflow. A canary pull request
    verifies it: a database case made to fail turns `ci / gate` red, and a run without the services
    fails instead of skipping.
-6. **devr** takes the variant once its onboarding gives it a suite.
+6. **The private application** takes the variant once its onboarding gives it a suite.
