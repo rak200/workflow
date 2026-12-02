@@ -27,9 +27,8 @@ exists only when some variant passes it. And the extensions are a literal, `mbst
 per-repository route, because `setup-php` runs before any repository file is read (`REPOSITORY.md`
 §1.3).
 
-This proposal is a **daughter of devr's
-[RFC 0001](https://github.com/rak200/devr/blob/master/docs/proposals/0001-prepared-statements.md)**,
-whose Decision requires these tests.
+This proposal is a **daughter of devr's RFC 0001 — Prepared statements**, whose Decision requires
+these tests.
 
 ## Study
 
@@ -50,7 +49,7 @@ Read at `php.yml@2.20.1`, the tag sql-builder pins:
   PostgreSQL in both prepare modes, named reuse on MariaDB in both, and rak200/sql-builder#29's once it
   settles what a statement should do. The quoting case runs on SQLite, and rak200/sql-builder#26
   already adds its integration test there.
-- **devr, once it has tests.** The version guard planned in rak200/devr#37 checks
+- **devr, once it has tests.** The version guard devr plans for `DataBase::connect()` checks
   `PDO::ATTR_SERVER_VERSION`, which only a real server reports, and `execute()` and RFC 0010's
   migrations render per dialect. devr has no suite and no CI yet, so this consumer is in prospect, not
   in hand.
