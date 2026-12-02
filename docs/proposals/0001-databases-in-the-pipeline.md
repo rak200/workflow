@@ -176,7 +176,8 @@ library that executes SQL is one.
 
 ### The lab
 
-The measuring happens in a **temporary repository created for this study**:
+The measuring happens in a **temporary repository created for this study**,
+[rak200/pipeline-lab](https://github.com/rak200/pipeline-lab), public for now (open question 6):
 
 - **It is outside the baseline.** It can carry any workflow without failing `Seeded files match the
   pinned scaffold`, including a copy of `php.yml` changed in place.
