@@ -58,7 +58,7 @@ Read at `php.yml@2.20.1`, the tag sql-builder pins:
 ### How a database reaches a job
 
 These are GitHub Actions mechanics as documented, set against `php.yml` as it stands. None has been
-exercised in this estate, so each is a hypothesis for the pilot below.
+exercised in this estate, so each is a hypothesis for the lab below.
 
 - **Service containers belong to the job that declares them.** `jobs.<id>.services` lives in the
   workflow that defines the job, so a caller of `php.yml` cannot add one. For a repository on the
@@ -78,9 +78,65 @@ exercised in this estate, so each is a hypothesis for the pilot below.
 
 ### What it costs
 
-Not measured. Two service containers add an image pull and a health wait to every job that starts
-them. Run per PHP version, they multiply with the matrix; run once, on one version, they do not.
-`mutation` runs the suite again, with or without the databases.
+**Measured: the pipeline a database job would join.** These are sql-builder's last twelve green `ci`
+runs, read from the jobs API on 2026-12-02. They mix `push` and `pull_request` runs, and span the bump
+to `php.yml@2.20.1`:
+
+| Job | Median duration |
+| --- | --- |
+| `PHP 8.4` | 88 s |
+| `PHP 8.5` | 31 s |
+| `mutation floor` | 26 s |
+| `base / conformance` | 15 s |
+| `gate` | 4 s |
+
+A run takes 95 to 204 s from the first job queued to the last one done, and the recent ones take
+close to 100 s. The `PHP 8.4` job is the longest in all twelve, so it is the path `gate` waits on. A
+job waits a median of 2 s for a runner, and a run uses 131 to 352 s of runner time.
+
+**Measured: the images.** Compressed sizes for `linux/amd64`, read from the registry without pulling:
+
+| Image | Size | Layers |
+| --- | --- | --- |
+| `mariadb:11.8` | 106.6 MB | 8 |
+| `postgres:17-alpine` | 117.4 MB | 9 |
+| `postgres:17` | 167.3 MB | 13 |
+
+Alpine saves about 30% on PostgreSQL. MariaDB publishes no Alpine image.
+
+**Not measured yet: what a database adds.** Each of these can be read off the jobs API, which reports
+the start and end of every step, including the `Initialize containers` step that pulls and starts the
+services.
+
+- **For every option that runs in CI (1, 2 and 4):**
+  - the time to start each engine, from the pull to a passing health check;
+  - the time the database cases take, per engine and prepare mode;
+  - the effect on `gate`: a database job that finishes before the `PHP 8.4` one adds no latency;
+  - runner minutes. They are free for a public repository. On a private one, such as the private application's, they
+    count against the account's quota and each job is rounded up to a whole minute, so a separate job
+    costs at least a minute per run there;
+  - failures that are not test failures, counted over repeated runs: a health check timing out, an
+    image pull refused (Docker Hub limits anonymous pulls);
+  - the queue during a burst. A `.rak200` bump opens a pull request in every repository at once, and
+    each new job competes for the account's concurrency limit.
+- **Option 1:** whether its signal arrives before the merge. A signal that blocks nothing and arrives
+  after the merge is wasted. It also pays the checkout, `setup-php` and `composer install` a second
+  time. Outside the required check it may carry a `paths:` filter, so the saving is the share of pull
+  requests that do not touch `src/`; many of the recent ones are Dependabot's and release-please's.
+- **Option 2:** two shapes to measure. Services inside the matrix start twice, once per PHP version,
+  and land on the `PHP 8.4` path; one database job on one PHP version runs beside it. `mutation` with
+  the database cases is a third measurement, because every mutant those cases cover runs them. And
+  since the variant blocks, a spurious failure is a stuck pull request, which makes the rate of those
+  the measurement that decides.
+- **Option 3:** nothing in CI. On a developer's machine: the time to healthy, cold and warm, the
+  containers' memory and the suite's time. Its real cost is not in minutes but in the time to
+  detection, and the `$N` binding reached 0.14.1.
+- **Option 4:** in CI, the same as option 2. Locally, every `composer test` pays the start, unless the
+  containers are reused between runs.
+- **Optimisations worth measuring:** the smaller image, for pull time; data on `tmpfs` with durability
+  off, for suite time; one PHP version for the database job. A service accepts `options`, the flags of
+  `docker create`, so `--tmpfs` is available. As far as known it cannot change the server's command,
+  which is for the lab to confirm.
 
 ## Proposed design
 
@@ -104,14 +160,42 @@ them. Run per PHP version, they multiply with the matrix; run once, on one versi
 
 ### The one that fits
 
-**2, reached through 1 as its pilot.** The variant is the only option that blocks a merge, and a
-database test that only reports is one a merge can ignore. But nearly everything it rests on is still
-a hypothesis above (the extensions, the skip rule, the cost), and every change here is a change to a
-contract. So the job runs first as option 1 in rak200/sql-builder, **recorded here as this proposal's
-pilot and deleted when the variant lands**, and moves into `php.yml` once it has been measured.
+~~**2, reached through 1 as its pilot.**~~ **2, measured first in a temporary repository.** The variant
+is the only option that blocks a merge, and a database test that only reports is one a merge can
+ignore. But nearly everything it rests on is still a hypothesis above (the extensions, the skip rule,
+the cost), and every change here is a change to a contract. ~~So the job runs first as option 1 in
+rak200/sql-builder, **recorded here as this proposal's pilot and deleted when the variant lands**, and
+moves into `php.yml` once it has been measured.~~
+
+_Revised 2026-12-02._ The measuring moves out of sql-builder, into the lab below. A pilot there would
+measure one configuration per change, could not break anything on purpose, and would add a workflow
+to a working repository only to remove it later. sql-builder now takes the variant directly.
 
 A second consumer is not needed to justify the variant. §1.3 asks for a kind of repository, and a
 library that executes SQL is one.
+
+### The lab
+
+The measuring happens in a **temporary repository created for this study**,
+[rak200/pipeline-lab](https://github.com/rak200/pipeline-lab), public for now (open question 6):
+
+- **It is outside the baseline.** It can carry any workflow without failing `Seeded files match the
+  pinned scaffold`, including a copy of `php.yml` changed in place.
+- **It repeats.** Each configuration runs enough times to give a median and a spread. sql-builder's
+  history above gives one run per change.
+- **It breaks things on purpose.** These are the canaries: a database case made to fail turns `gate`
+  red; a run whose services are missing fails instead of skipping; a repository whose variant leaves
+  the job off keeps a green `gate`.
+- **It tries what the options above do not list.** For example: a job running in a `container:` with
+  the services beside it; `docker compose` in a step, reading a compose file the repository already
+  has; an engine image with its configuration baked in; the floor and current versions of each engine
+  side by side.
+- **It mirrors a consumer:** PHP 8.4 and 8.5, MariaDB 11.8 and PostgreSQL 17, and sql-builder's
+  database cases, or a small suite that makes the same round trips.
+
+GitHub documents different hardware for the standard runners of public and private repositories, so
+a number measured in one does not transfer to the other (open question 6). When the study ends the
+lab is archived, not deleted (`REPOSITORY.md` §2).
 
 ### Open questions
 
@@ -127,6 +211,9 @@ library that executes SQL is one.
 4. **Mutation.** Whether `mutation` starts the databases too, or leaves the database cases to the
    database job.
 5. **The variant's name.**
+6. **The lab's visibility.** A public repository measures the runner sql-builder gets, at no cost. A
+   private one measures what the private application would get, and spends the account's minutes.
+   The deciding numbers may need both.
 
 ## Decision
 
@@ -134,17 +221,19 @@ _Pending._
 
 ## Rollout
 
-1. This proposal is decided.
-2. **The pilot**, in rak200/sql-builder. The database cases read their DSNs from the environment and
-   skip without them, and a workflow of the repository's own starts MariaDB and PostgreSQL and runs the
-   cases on every pull request. Measured there: the extensions, the time each service adds, the skip
-   rule and mutation.
+_Revised 2026-12-02: the measuring moved from a pilot in sql-builder to the lab._
+
+1. **The lab** measures what *What it costs* lists, runs the canaries and tries the alternatives. Its
+   numbers come back to this proposal before it is decided.
+2. This proposal is decided on them.
 3. **rak200/.github.** `php.yml` gains the database job behind its input, and `gate` gains its rule
    for that job. Released.
 4. **rak200/workflow.** The variant: a `scaffold/<name>/ci.yml` passing the input, with rows in
    `scaffold/seeds.tsv` pointing at `php/` for everything else, as `php-config` does. `REPOSITORY.md`
    §1.3 names it. Released.
-5. **rak200/sql-builder** moves to the variant and deletes the pilot's workflow. A canary pull request
-   verifies it: a database case made to fail turns `ci / gate` red, and a run without the services
-   fails instead of skipping.
+5. **rak200/sql-builder** moves to the variant. Its database cases read their DSNs from the
+   environment and skip without them, which rak200/sql-builder#30 already asks for. A canary pull
+   request verifies it on the real gate: a database case made to fail turns `ci / gate` red, and a run
+   without the services fails instead of skipping.
 6. **The private application** takes the variant once its onboarding gives it a suite.
+7. **The lab is archived.**
