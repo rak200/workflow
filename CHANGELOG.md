@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.18.67](https://github.com/rak200/workflow/compare/0.18.66...0.18.67) (2026-12-02)
+
+
+### Documentation
+
+* measure the pipeline for RFC 0001, and move its pilot to a lab ([#235](https://github.com/rak200/workflow/issues/235)) ([5d20815](https://github.com/rak200/workflow/commit/5d20815234dea68b1eaaf7ea265cf8ee6080c9e7))
+* open RFC 0002, collaboration policy ([#236](https://github.com/rak200/workflow/issues/236)) ([5101087](https://github.com/rak200/workflow/commit/51010878484e50154f0abe9f97f0c7db71d05ed2))
+* RFC 0001 stops naming a private repository ([#233](https://github.com/rak200/workflow/issues/233)) ([37e0ed4](https://github.com/rak200/workflow/commit/37e0ed440122ec48a975e1be81aea9d6901944ad))
+
 ## [0.18.66](https://github.com/rak200/workflow/compare/0.18.65...0.18.66) (2026-12-02)
 
 
