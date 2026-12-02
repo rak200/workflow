@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.68](https://github.com/rak200/workflow/compare/0.18.67...0.18.68) (2026-12-02)
+
+
+### Documentation
+
+* bring the lab's first four measurements into RFC 0001 ([#237](https://github.com/rak200/workflow/issues/237)) ([a9027e7](https://github.com/rak200/workflow/commit/a9027e727186f2813b281204d9ac6b232979d36e))
+
 ## [0.18.67](https://github.com/rak200/workflow/compare/0.18.66...0.18.67) (2026-12-02)
 
 
