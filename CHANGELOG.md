@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.18.65](https://github.com/rak200/workflow/compare/0.18.64...0.18.65) (2026-12-01)
+
+
+### Features
+
+* an adoption writes its merge settings before its first pull request merges ([#227](https://github.com/rak200/workflow/issues/227)) ([83be3b8](https://github.com/rak200/workflow/commit/83be3b86016b92546d01e84b17b53ef000a6e5ad))
+
+
+### Documentation
+
+* an adoption tags a release it finds untagged, and edits labels in place ([#228](https://github.com/rak200/workflow/issues/228)) ([a472db6](https://github.com/rak200/workflow/commit/a472db6e43a9a60b1ffafcc6bbc5f4833ae33ec2))
+
 ## [0.18.64](https://github.com/rak200/workflow/compare/0.18.63...0.18.64) (2026-12-01)
 
 
