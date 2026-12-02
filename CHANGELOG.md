@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.66](https://github.com/rak200/workflow/compare/0.18.65...0.18.66) (2026-12-02)
+
+
+### Documentation
+
+* open RFC 0001, databases in the shared pipeline ([#230](https://github.com/rak200/workflow/issues/230)) ([ad381ec](https://github.com/rak200/workflow/commit/ad381ec268db5f3b094484cdcd6d113ae7d3f878))
+
 ## [0.18.65](https://github.com/rak200/workflow/compare/0.18.64...0.18.65) (2026-12-01)
 
 
