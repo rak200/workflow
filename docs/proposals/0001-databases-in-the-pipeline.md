@@ -81,6 +81,11 @@ them since, on 2026-12-02, and each of those says what it found.
   skip means the service or the DSN went missing, and the job would pass without having run the cases:
   the same failure as a skipped required check counting as satisfied, which `gate` guards against with
   `always()`. In that job, a skip has to fail.
+  *Measured (lab e5):* how depends on where the databases go. A job beside the matrix runs nothing
+  but the database group, so PHPUnit's `--fail-on-skipped` catches a missing DSN and nothing else.
+  Inside an existing job, the suite holds cases that may skip for other reasons, so the database cases
+  themselves fail when a variable says the engines are required and their DSN is missing. Both turned
+  the canary with no DSN red, and both stayed green where nothing broke.
 - **Extensions.** ~~Nobody has checked whether the PHP that `setup-php` installs with `mbstring, bcmath`
   already has `pdo_mysql` and `pdo_pgsql`. If it has not, the variant extends the literal, which is the
   one case §1.3 leaves without an answer.~~ *Measured (lab e1):* it has. PHP 8.4.28, as `setup-php`
@@ -156,25 +161,34 @@ job, with the same action pins and the same `setup-php` inputs. Medians, with th
 - **The rest is small:** pulls take 3 to 4 s, the queue was 2 s with thirty jobs at once, the suite
   runs in under a second, and an autocommit insert costs about 0.25 ms, which leaves data on `tmpfs`
   little to win.
-- **No failure in 79 jobs so far was anything but a test's.** That is a first count, not a rate.
+- ~~**No failure in 79 jobs so far was anything but a test's.** That is a first count, not a rate.~~
+  **None of 192 jobs that started a database failed for a reason other than a test's** (e7 ran 120 of
+  them for that alone, 60 with services and 60 with `docker run`). That bounds the rate without
+  measuring it: at 1 in 100, a failure would have shown with a probability of about 85%.
+- **A burst queues.** e5 and e7 created 146 jobs within 97 s, and at most 40 ran at once, which is the
+  account's concurrency limit as observed. The rest waited a median of 24 s and at most 73 s. A
+  `.rak200` bump already opens about five jobs in each of eight repositories, close to that limit, so a
+  job beside the matrix queues during such a burst. That is one more job per repository that takes the
+  variant, and none in the other placements.
+- **From `docker run` to an answer, pull included,** MariaDB takes 15 s (p90 19) and PostgreSQL 11 s
+  (p90 13), under the burst. A step that starts them hides that only behind enough work: `composer
+  install` and the steps before it did in e4, while checkout and setup alone left 10 s to wait in e7.
 
 Each experiment's method, numbers and raw records are in the lab:
 [e1](https://github.com/rak200/pipeline-lab/blob/master/results/e1-startup.md),
 [e2](https://github.com/rak200/pipeline-lab/blob/master/results/e2-readiness.md),
-[e3](https://github.com/rak200/pipeline-lab/blob/master/results/e3-database-job.md) and
-[e4](https://github.com/rak200/pipeline-lab/blob/master/results/e4-docker-run.md).
+[e3](https://github.com/rak200/pipeline-lab/blob/master/results/e3-database-job.md),
+[e4](https://github.com/rak200/pipeline-lab/blob/master/results/e4-docker-run.md),
+[e5](https://github.com/rak200/pipeline-lab/blob/master/results/e5-canaries.md) and
+[e7](https://github.com/rak200/pipeline-lab/blob/master/results/e7-repeat.md).
 
-**Still to measure.** _Updated 2026-12-02: what e1 to e4 measured moved to the block above._ Each of
-these can be read off the jobs API, which reports the start and end of every step.
+**Still to measure.** _Updated 2026-12-08: what e1 to e5 and e7 measured moved to the block above._
+Each of these can be read off the jobs API, which reports the start and end of every step.
 
-- **For every option that runs in CI (1, 2 and 4):**
-  - runner minutes over a month. They are free for a public repository. On a private one, such as the
-    private application's, they count against the account's quota and each job is rounded up to a
-    whole minute, so a separate job costs at least a minute per run there;
-  - failures that are not test failures, counted over many more runs: a health check timing out, an
-    image pull refused (Docker Hub limits anonymous pulls);
-  - the queue during a burst. A `.rak200` bump opens a pull request in every repository at once, and
-    each new job competes for the account's concurrency limit.
+- **For every option that runs in CI (1, 2 and 4):** runner minutes over a month. They are free for a
+  public repository. On a private one, such as the private application's, they count against the
+  account's quota and each job is rounded up to a whole minute, so a separate job costs at least a
+  minute per run there.
 - **Option 1:** whether its signal arrives before the merge. A signal that blocks nothing and arrives
   after the merge is wasted. Outside the required check it may carry a `paths:` filter, so the saving
   is the share of pull requests that do not touch `src/`; many of the recent ones are Dependabot's and
@@ -240,7 +254,8 @@ The measuring happens in a **temporary repository created for this study**,
   history above gives one run per change.
 - **It breaks things on purpose.** These are the canaries: a database case made to fail turns `gate`
   red; a run whose services are missing fails instead of skipping; a repository whose variant leaves
-  the job off keeps a green `gate`.
+  the job off keeps a green `gate`. *Run (e5):* each of them, plus a missing DSN, in both
+  placements, against a stand-in for `php.yml` with the gate's rule. Every canary behaved.
 - **It tries what the options above do not list.** For example: a job running in a `container:` with
   the services beside it; `docker compose` in a step, reading a compose file the repository already
   has; an engine image with its configuration baked in; the floor and current versions of each engine
@@ -262,7 +277,9 @@ lab is archived, not deleted (`REPOSITORY.md` §2).
 2. **The DSN contract.** The variable names the job exports and the cases read, the same in every
    consumer.
 3. **The skip rule.** PHPUnit's `failOnSkipped` fails every skip, including ones that have nothing to
-   do with a database. A flag the database cases read fails only theirs.
+   do with a database. A flag the database cases read fails only theirs. *Measured (lab e5):* the
+   answer follows question 7. Beside the matrix, `--fail-on-skipped` is enough. Inside an existing
+   job, the flag is needed, at the price of a line in each consumer's database cases.
 4. **Mutation.** Whether `mutation` starts the databases too, or leaves the database cases to the
    database job.
 5. **The variant's name.**
@@ -293,7 +310,8 @@ _Revised 2026-12-02: the measuring moved from a pilot in sql-builder to the lab.
 
 1. **The lab** measures what *What it costs* lists, runs the canaries and tries the alternatives. Its
    numbers come back to this proposal before it is decided. _Under way: e1 to e4 were measured on
-   2026-12-02, and their numbers are in *What it costs*._
+   2026-12-02, and e5 and e7 on 2026-12-08. Their numbers are in *What it costs*, and every canary
+   behaved._
 2. This proposal is decided on them.
 3. **rak200/.github.** `php.yml` gains the database job behind its input, and `gate` gains its rule
    for that job. Released.
