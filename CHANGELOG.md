@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.18.69](https://github.com/rak200/workflow/compare/0.18.68...0.18.69) (2026-12-08)
+
+
+### Documentation
+
+* bring the lab's canaries and repetitions into RFC 0001 ([#239](https://github.com/rak200/workflow/issues/239)) ([946ab9c](https://github.com/rak200/workflow/commit/946ab9c770efa35ae8ffa8ca100b34a3d0ed4a7b))
+* bring the lab's mutation measurement into RFC 0001 ([#241](https://github.com/rak200/workflow/issues/241)) ([e2638ec](https://github.com/rak200/workflow/commit/e2638ec2e93d6800deb7716d34870d081e2b391d))
+
 ## [0.18.68](https://github.com/rak200/workflow/compare/0.18.67...0.18.68) (2026-12-02)
 
 
