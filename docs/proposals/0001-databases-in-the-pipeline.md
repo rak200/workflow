@@ -173,16 +173,24 @@ job, with the same action pins and the same `setup-php` inputs. Medians, with th
 - **From `docker run` to an answer, pull included,** MariaDB takes 15 s (p90 19) and PostgreSQL 11 s
   (p90 13), under the burst. A step that starts them hides that only behind enough work: `composer
   install` and the steps before it did in e4, while checkout and setup alone left 10 s to wait in e7.
+- **Database cases cost a mutation run nothing measurable, and kill nothing more** (e6). sql-builder
+  0.15.1's full mutation run took 164 s as it is, 133 s with 20 database cases that declare no
+  coverage target, and 148 s with the same cases covering the 16 classes a prepared select runs
+  through. The baseline alone spread over 87 s between runners. All three killed the same 1732
+  mutants and held both floors at 100%. Infection runs a mutant's covering tests fastest first and
+  stops at the first failure, so a slower database case would only run for a mutant the unit suite let
+  through. That is an inference, and here there were none.
 
 Each experiment's method, numbers and raw records are in the lab:
 [e1](https://github.com/rak200/pipeline-lab/blob/master/results/e1-startup.md),
 [e2](https://github.com/rak200/pipeline-lab/blob/master/results/e2-readiness.md),
 [e3](https://github.com/rak200/pipeline-lab/blob/master/results/e3-database-job.md),
 [e4](https://github.com/rak200/pipeline-lab/blob/master/results/e4-docker-run.md),
-[e5](https://github.com/rak200/pipeline-lab/blob/master/results/e5-canaries.md) and
+[e5](https://github.com/rak200/pipeline-lab/blob/master/results/e5-canaries.md),
+[e6](https://github.com/rak200/pipeline-lab/blob/master/results/e6-mutation.md) and
 [e7](https://github.com/rak200/pipeline-lab/blob/master/results/e7-repeat.md).
 
-**Still to measure.** _Updated 2026-12-08: what e1 to e5 and e7 measured moved to the block above._
+**Still to measure.** _Updated 2026-12-08: what e1 to e7 measured moved to the block above._
 Each of these can be read off the jobs API, which reports the start and end of every step.
 
 - **For every option that runs in CI (1, 2 and 4):** runner minutes over a month. They are free for a
@@ -194,9 +202,8 @@ Each of these can be read off the jobs API, which reports the start and end of e
   is the share of pull requests that do not touch `src/`; many of the recent ones are Dependabot's and
   release-please's.
 - **Option 2:** the databases inside a copy of the matrix job itself, to confirm e4's 15 s and 8 s
-  there. `mutation` with the database cases, because every mutant those cases cover runs them. And
-  since the variant blocks, a spurious failure is a stuck pull request, which makes the rate of those
-  the measurement that decides.
+  there. And since the variant blocks, a spurious failure is a stuck pull request, so the rate of
+  those keeps being worth counting, beyond e7's bound.
 - **Option 3:** nothing in CI. On a developer's machine: the time to healthy, cold and warm, the
   containers' memory and the suite's time. Its real cost is not in minutes but in the time to
   detection, and the `$N` binding reached 0.14.1.
@@ -281,7 +288,10 @@ lab is archived, not deleted (`REPOSITORY.md` §2).
    answer follows question 7. Beside the matrix, `--fail-on-skipped` is enough. Inside an existing
    job, the flag is needed, at the price of a line in each consumer's database cases.
 4. **Mutation.** Whether `mutation` starts the databases too, or leaves the database cases to the
-   database job.
+   database job. *Measured (lab e6):* for sql-builder it can leave them. Its unit suite already kills
+   every mutant the database cases reach, and they cost the run nothing measurable either way. A
+   consumer whose database cases were the only coverage of some code would need the engines in its
+   mutation job to count them.
 5. **The variant's name.**
 6. **The lab's visibility.** A public repository measures the runner sql-builder gets, at no cost. A
    private one measures what the private application would get, and spends the account's minutes.
@@ -310,7 +320,7 @@ _Revised 2026-12-02: the measuring moved from a pilot in sql-builder to the lab.
 
 1. **The lab** measures what *What it costs* lists, runs the canaries and tries the alternatives. Its
    numbers come back to this proposal before it is decided. _Under way: e1 to e4 were measured on
-   2026-12-02, and e5 and e7 on 2026-12-08. Their numbers are in *What it costs*, and every canary
+   2026-12-02, and e5 to e7 on 2026-12-08. Their numbers are in *What it costs*, and every canary
    behaved._
 2. This proposal is decided on them.
 3. **rak200/.github.** `php.yml` gains the database job behind its input, and `gate` gains its rule
