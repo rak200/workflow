@@ -13,5 +13,5 @@ descends from one written elsewhere, is joined to it by mother↔daughter links.
 
 | RFC                                        | Title                            | Scope   | Status    |
 | ------------------------------------------ | -------------------------------- | ------- | --------- |
-| [0001](0001-databases-in-the-pipeline.md)  | Databases in the shared pipeline | tooling | Exploring |
+| [0001](0001-databases-in-the-pipeline.md)  | Databases in the shared pipeline | tooling | Accepted  |
 | [0002](0002-collaboration-policy.md)       | Collaboration policy             | tooling | Exploring |
