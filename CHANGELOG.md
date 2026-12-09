@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.70](https://github.com/rak200/workflow/compare/0.18.69...0.18.70) (2026-12-09)
+
+
+### Documentation
+
+* accept RFC 0001, a database job beside the matrix ([#242](https://github.com/rak200/workflow/issues/242)) ([f8a9f11](https://github.com/rak200/workflow/commit/f8a9f11bb7d630f26fbaa569cc0fe56190580529))
+
 ## [0.18.69](https://github.com/rak200/workflow/compare/0.18.68...0.18.69) (2026-12-08)
 
 
