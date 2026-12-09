@@ -193,6 +193,11 @@ Each experiment's method, numbers and raw records are in the lab:
 **Still to measure.** _Updated 2026-12-08: what e1 to e7 measured moved to the block above._
 Each of these can be read off the jobs API, which reports the start and end of every step.
 
+_Updated 2026-12-09: the Decision took option 2, beside the matrix, so the items for options 1, 3 and
+4 and for the databases inside the matrix job are no longer needed. Of the optimisations, the job
+takes one PHP version by design, and `tmpfs` is left out: the suite runs in under a second. Option
+2's minutes and its spurious failures are read from the variant's own runs once it lands._
+
 - **For every option that runs in CI (1, 2 and 4):** runner minutes over a month. They are free for a
   public repository. On a private one, such as the private application's, they count against the
   account's quota and each job is rounded up to a whole minute, so a separate job costs at least a
@@ -276,6 +281,8 @@ lab is archived, not deleted (`REPOSITORY.md` §2).
 
 ### Open questions
 
+_All seven are answered in the Decision below._
+
 1. **Engines and versions.** One MariaDB and one PostgreSQL, or a floor and a current version of
    each? The stack rak200/sql-builder#22 was measured on runs `mariadb:11.8` and `postgres:17`.
    sql-builder's dialects split at MariaDB 10.5 and PostgreSQL 15, so a floor version would exercise
@@ -312,25 +319,109 @@ lab is archived, not deleted (`REPOSITORY.md` §2).
 
 ## Decision
 
-_Pending._
+_Decided on 2026-12-09._ **Option 2, a variant, with the databases in a job of their own beside the
+matrix** (open question 7).
+
+**The design.**
+
+- **`php.yml` gains a `database` job**, switched on by a boolean input, `databases`, that only the new
+  variant passes. It needs no other job, so it runs alongside the matrix rather than after it.
+- **It runs on the floor PHP version**, the first of `php-versions`, as every single-run step does. It
+  restores the Composer cache under the key the matrix's floor leg and `mutation` already share:
+  `composer install` took 66 s cold and 10 s warm (e3).
+- **It starts `mariadb:11.8` and `postgres:17-alpine` as services**, with 1 s health checks, and
+  exports the variables of the contract below. Then it runs `composer test -- --group database
+  --fail-on-skipped`: the suite's own verb, given arguments the way the matrix gives it
+  `--coverage-clover`.
+- **`gate` compares its result for equality**, the way non-negotiable 3 compares the others: with
+  `success` where `databases` is on, and with `skipped` where it is off, so every other result fails
+  either way. A skip satisfies nothing where the job is required, which is what non-negotiable 2
+  guards against. In e5 the rule turned the gate red when the database job failed, and kept it green
+  when the variant was off and the job skipped.
+- **Coverage and mutation stay with the unit suite.** The database job measures neither, `mutation`
+  starts no database, and in the matrix the database cases skip, as on a machine without the engines.
+
+**Why beside the matrix.**
+
+- **It adds nothing to the gate's path.** The whole job took 37 s, against 88 s for sql-builder's
+  `PHP 8.4` job (e3). Inside the matrix job the engines would add about 8 s started by a step, or 15 s
+  as services (e4).
+- **Its skip rule needs nothing from the consumers.** The job runs only the database group, so
+  `--fail-on-skipped` catches a missing DSN and nothing else (e5). Inside the matrix job, every
+  consumer's database cases would carry a line turning a missing DSN into a failure, and a case that
+  forgot it would bring the silent skip back.
+- **A database failure is a check of its own**, apart from lint, analysis and the unit suite.
+- **Versions can grow into a matrix of this job** without multiplying the PHP matrix (question 1).
+
+**What it costs, accepted with it.**
+
+- **About 37 s of runner time a run.** It is free on a public repository. On a private one each job is
+  rounded up to a whole minute, so the private application will pay a minute a run once it takes the
+  variant.
+- **One more job per repository on the variant**, which queues during a `.rak200` bump: in the burst
+  e5 and e7 made, at most 40 jobs ran at once, and the rest waited up to 73 s. Today that is one
+  repository.
+- **A skipped job in every other repository's runs.** It takes no runner.
+
+**Services, not a step, inside that job.** Off the gate's path, starting the engines from a step saves
+only runner time: about 7 s a run, 28 s against 35 s for the same job (e4). Services are a declaration
+the runner manages: it pulls, starts, health-checks and removes them. A step is a start, a wait with a
+timeout of its own and a cleanup, which `php.yml` would carry as a script. Neither failed in 60 jobs
+each (e7).
+
+**The open questions.**
+
+1. **Engines and versions: one of each**, `mariadb:11.8` and `postgres:17-alpine`, the stack
+   rak200/sql-builder#22 and the lab ran. The two defects in *Motivation* are PDO's, not a server
+   version's. A floor version would exercise sql-builder's base dialects, but every version below its
+   split, at MariaDB 10.5 and PostgreSQL 15, is past its upstream end of life: MariaDB 10.4 since June
+   2024, PostgreSQL 14 since November 2026. Each version added would also be one more job in every
+   burst. If a consumer comes to need one, it becomes a matrix on the database job.
+2. **The DSN contract**, the same in every consumer:
+   - `TEST_MARIADB_DSN` and `TEST_POSTGRES_DSN`, each a PDO DSN, such as
+     `mysql:host=127.0.0.1;port=3306;dbname=test` and its `pgsql:` counterpart;
+   - `TEST_DATABASE_USER` and `TEST_DATABASE_PASSWORD`, the one account both engines carry;
+   - the `database` group, on every case that reads them.
+
+   A case skips when its DSN is unset or empty, as rak200/sql-builder#30 asks, and the job turns that
+   skip into a failure. The prefix is there because the cases create and drop tables: a variable named
+   for tests is unlikely to point at a real database by accident. The credentials are throwaway values
+   written in `php.yml`, as the lab's were, for containers that live as long as the job.
+3. **The skip rule:** `--fail-on-skipped`, in a job that runs nothing but the database group (e5). The
+   cases need no flag of their own.
+4. **Mutation:** `mutation` starts no database. In e6, sql-builder's unit suite already killed every
+   mutant its database cases reached, and they cost the run nothing measurable. A consumer whose
+   database cases are the only coverage of some code covers it with a unit test, since neither the
+   coverage floor nor mutation counts the database job.
+5. **The variant's name: `php-database`**, the language and then the kind of repository, as
+   `php-config` and `ts-config` read. Its `ci.yml` is `php`'s plus `variant: php-database` and
+   `databases: true`, and every other row points at `php/`.
+6. **The lab's visibility:** it stayed public, and nothing above waits on a private runner. The
+   private application has no CI yet, and once it takes the variant its own runs will show what a
+   private runner costs.
+7. **Where the databases go:** beside the matrix, as above.
 
 ## Rollout
 
 _Revised 2026-12-02: the measuring moved from a pilot in sql-builder to the lab._
 
 1. **The lab** measures what *What it costs* lists, runs the canaries and tries the alternatives. Its
-   numbers come back to this proposal before it is decided. _Under way: e1 to e4 were measured on
+   numbers come back to this proposal before it is decided. _Done: e1 to e4 were measured on
    2026-12-02, and e5 to e7 on 2026-12-08. Their numbers are in *What it costs*, and every canary
    behaved._
-2. This proposal is decided on them.
-3. **rak200/.github.** `php.yml` gains the database job behind its input, and `gate` gains its rule
-   for that job. Released.
-4. **rak200/workflow.** The variant: a `scaffold/<name>/ci.yml` passing the input, with rows in
-   `scaffold/seeds.tsv` pointing at `php/` for everything else, as `php-config` does. `REPOSITORY.md`
-   §1.3 names it. Released.
-5. **rak200/sql-builder** moves to the variant. Its database cases read their DSNs from the
-   environment and skip without them, which rak200/sql-builder#30 already asks for. A canary pull
-   request verifies it on the real gate: a database case made to fail turns `ci / gate` red, and a run
-   without the services fails instead of skipping.
+2. This proposal is decided on them. _Done on 2026-12-09._
+3. **rak200/.github.** `php.yml` gains the `database` job behind the `databases` input, and `gate`
+   gains its rule for that job, as the Decision describes. The job's steps get their rows in
+   `scripts/gates.tsv`, where the database step's canary stays owed until step 5 fires it. Released.
+   Every other repository's next bump then runs the off path on the real gate: the job skipped, and
+   `ci / gate` green.
+4. **rak200/workflow.** The `php-database` variant: `scaffold/php-database/ci.yml` passing the input,
+   with rows in `scaffold/seeds.tsv` pointing at `php/` for everything else, as `php-config` does.
+   `REPOSITORY.md` §1.3 names it, and `CONTINGENCIES.md` §3 says how to fire the new rule's canaries.
+   Released.
+5. **rak200/sql-builder** moves to the variant. Its database cases carry the `database` group, read
+   the contract's variables and skip without them, which rak200/sql-builder#30 already asks for. A
+   canary pull request verifies it on the real gate: a database case made to fail turns `ci / gate`
+   red, and so does a case that reads a variable the job does not export, because it skips.
 6. **The private application** takes the variant once its onboarding gives it a suite.
-7. **The lab is archived.**
+7. **The lab is archived** once step 5's canaries have run.
