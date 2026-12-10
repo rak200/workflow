@@ -415,7 +415,7 @@ _Revised 2026-12-02: the measuring moved from a pilot in sql-builder to the lab.
    `scripts/gates.tsv`, where the database step's canary stays owed until step 5 fires it. Released.
    Every other repository's next bump then runs the off path on the real gate: the job skipped, and
    `ci / gate` green.
-   _Built in rak200/.github#187. The lab's
+   _Built in rak200/.github#187 and released in 2.21.0. The lab's
    [e8](https://github.com/rak200/pipeline-lab/blob/master/results/e8-php-yml.md) called it from that
    branch, and the job and its canaries behaved. The command gained two flags. With
    `--fail-on-empty-test-suite`, a repository on the variant with no database case fails. With
