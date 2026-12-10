@@ -2,7 +2,7 @@
 #
 # new-repo.sh — scaffold a conformant rak200 repository.
 #
-#   scripts/new-repo.sh <name> <variant: php|php-config|ts|ts-config|none|github> <conventions-tag> ["description"]
+#   scripts/new-repo.sh <name> <variant: php|php-config|php-database|ts|ts-config|none|github> <conventions-tag> ["description"]
 #
 # This is the executable form of REPOSITORY.md section 1.1. The order below is not
 # stylistic: archiving aside, two steps in it are load-bearing and were measured.
@@ -31,7 +31,7 @@ REPO="$OWNER/$NAME"
 WORKFLOW_URL="https://github.com/rak200/workflow.git"
 BASE_REPO="rak200/.github"
 
-case "$VARIANT" in php|php-config|ts|ts-config|none|github) ;; *) echo "unknown variant: $VARIANT" >&2; exit 64 ;; esac
+case "$VARIANT" in php|php-config|php-database|ts|ts-config|none|github) ;; *) echo "unknown variant: $VARIANT" >&2; exit 64 ;; esac
 
 say() { printf '\n\033[1m>>> %s\033[0m\n' "$*"; }
 die() { printf '\n\033[31m!!! %s\033[0m\n' "$*" >&2; exit 1; }
@@ -65,6 +65,7 @@ chmod +x .githooks/pre-push
 # repositories went without one of their two layers. rak200/workflow#86
 case "$VARIANT" in
   php|php-config|ts|ts-config) template=$VARIANT ;;
+  php-database)                template=php ;;   # a consumer of the standard, as `php` is
   *)                           template=none ;;
 esac
 cp -a ".rak200/scaffold/templates/CLAUDE.$template.md" CLAUDE.md

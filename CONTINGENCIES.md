@@ -74,6 +74,7 @@ Verify by **making the gate fail on purpose**:
 | Gate | Canary |
 | --- | --- |
 | aggregator | a matrix job forced to fail |
+| the database job | on a `php-database` repository, a database case made to fail, and a case that reads a variable the job does not export, so that it skips. Each must turn `ci / gate` red. Off the variant the job shows as skipped and `ci / gate` stays green, which every other PHP repository's runs already show |
 | SHA pinning | a step using `actions/setup-node@v4` — refused at `Set up job` |
 | PR title check | a PR titled `wip` |
 | scanner | a fixture with `eval($_POST[…])` in PHP. **In TypeScript the rule name is not the guide**: `p/javascript` and `p/typescript` resolve unauthenticated to a subset of themselves — 68 rules, a number the scan prints — and the `eslint-plugin-security` ports are not in it, so a fixture written from those names scans clean while the gate reports, correctly, that it found nothing. Plant several shapes at once and read the count |
