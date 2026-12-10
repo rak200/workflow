@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.71](https://github.com/rak200/workflow/compare/0.18.70...0.18.71) (2026-12-10)
+
+
+### Documentation
+
+* open a roadmap, with what RFC 0001 leaves here ([#246](https://github.com/rak200/workflow/issues/246)) ([d262008](https://github.com/rak200/workflow/commit/d262008ab69b00bbb77aa27f8ebf23a6754185ec))
+
 ## [0.18.70](https://github.com/rak200/workflow/compare/0.18.69...0.18.70) (2026-12-09)
 
 
