@@ -415,6 +415,12 @@ _Revised 2026-12-02: the measuring moved from a pilot in sql-builder to the lab.
    `scripts/gates.tsv`, where the database step's canary stays owed until step 5 fires it. Released.
    Every other repository's next bump then runs the off path on the real gate: the job skipped, and
    `ci / gate` green.
+   _Built in rak200/.github#187 and released in 2.21.0. The lab's
+   [e8](https://github.com/rak200/pipeline-lab/blob/master/results/e8-php-yml.md) called it from that
+   branch, and the job and its canaries behaved. The command gained two flags. With
+   `--fail-on-empty-test-suite`, a repository on the variant with no database case fails. With
+   `--no-coverage`, a `phpunit.xml` that asks for a coverage report does not stop PHPUnit in a job
+   with no driver. `composer install` in the job is a gate too, so two canaries are owed, not one._
 4. **rak200/workflow.** The `php-database` variant: `scaffold/php-database/ci.yml` passing the input,
    with rows in `scaffold/seeds.tsv` pointing at `php/` for everything else, as `php-config` does.
    `REPOSITORY.md` §1.3 names it, and `CONTINGENCIES.md` §3 says how to fire the new rule's canaries.

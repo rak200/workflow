@@ -10,8 +10,9 @@ that, which is why it is not in `LIFECYCLE.md`. That page carries the daily cycl
 ### 1.1 A new repository
 
 Run top to bottom. Every step that writes is followed by a step that reads it back — a response
-code is not evidence (rule 9). Substitute `<repo>`, `<variant>` (`php`, `php-config`, `ts`,
-`ts-config`, `none` or `github`) and `<tag>` (the `rak200/workflow` version to pin).
+code is not evidence (rule 9). Substitute `<repo>`, `<variant>` (`php`, `php-config`,
+`php-database`, `ts`, `ts-config`, `none` or `github`) and `<tag>` (the `rak200/workflow` version
+to pin).
 
 **1. Create it empty.**
 
@@ -84,6 +85,7 @@ git update-index --chmod=+x .githooks/pre-push
 [ -e README.md ] || printf '# <repo>\n\n[![Latest tag](https://img.shields.io/github/v/tag/rak200/<repo>?sort=semver)](https://github.com/rak200/<repo>/tags)\n\n<one line>\n' > README.md
 case "<variant>" in
   php|php-config|ts|ts-config) template=<variant> ;;
+  php-database)                template=php ;;
   *)                           template=none ;;
 esac
 [ -e CLAUDE.md ] || cp -a ".rak200/scaffold/templates/CLAUDE.$template.md" CLAUDE.md
@@ -102,11 +104,11 @@ rak200/workflow#171
 
 The scaffold is **flat**: `scaffold/php/ci.yml`, not
 `scaffold/php/.github/workflows/ci.yml`. Seeds live under one directory per variant — `all`,
-`none`, `github`, `php`, `php-config`, `ts`, `ts-config`, `workflow` — and each row carries its own
-destination, so mirroring the destination tree inside the scaffold would imply a correspondence
-that does not exist. `all` is not a variant a repository declares; it is the row marker for seeds
-that apply everywhere. `workflow` is declared by one repository only, this one, and is never
-onboarded: it is the scaffold source's own seed set (`LIFECYCLE.md` §3.9).
+`none`, `github`, `php`, `php-config`, `php-database`, `ts`, `ts-config`, `workflow` — and each row
+carries its own destination, so mirroring the destination tree inside the scaffold would imply a
+correspondence that does not exist. `all` is not a variant a repository declares; it is the row
+marker for seeds that apply everywhere. `workflow` is declared by one repository only, this one,
+and is never onboarded: it is the scaffold source's own seed set (`LIFECYCLE.md` §3.9).
 
 **Which pipeline a variant calls.** `none`, `github` and `workflow` call `base.yml`, the
 language-agnostic half: they have no package to install. Every other variant calls its language
@@ -577,6 +579,11 @@ repository fails `Seeded files match the pinned scaffold`, which is a `gate` row
 merge. That is deliberate: the inputs describe **a kind of repository**, and a kind of repository
 is what a variant is. `ts-config` is the worked example — it passes `browser: false` where `ts`
 leaves it on, because a package of configuration has no DOM. rak200/workflow#110
+
+`php-database` is the second. It passes `databases: true`, which turns on `php.yml`'s database
+job: MariaDB and PostgreSQL beside the matrix, for a library whose code executes SQL and must be
+tested on the engines it claims. Its seeds are `php`'s except the caller. RFC 0001,
+rak200/workflow#244
 
 An input on `php.yml`/`js.yml` therefore exists only when some variant passes it. Three did not and
 were removed on 2026-08-30 (`runs-on`, `extensions`, `mutation`); see RFC 0017 `E.38`.
