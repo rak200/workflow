@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.72](https://github.com/rak200/workflow/compare/0.18.71...0.18.72) (2026-12-10)
+
+
+### Features
+
+* the php-database variant ([#248](https://github.com/rak200/workflow/issues/248)) ([e661fe2](https://github.com/rak200/workflow/commit/e661fe2429aaf06ad6634882e9278c9fa22ce873))
+
 ## [0.18.71](https://github.com/rak200/workflow/compare/0.18.70...0.18.71) (2026-12-10)
 
 
