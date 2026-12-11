@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.73](https://github.com/rak200/workflow/compare/0.18.72...0.18.73) (2026-12-11)
+
+
+### Documentation
+
+* RFC 0001 is implemented, and keeps what its lab measured ([#251](https://github.com/rak200/workflow/issues/251)) ([3233bef](https://github.com/rak200/workflow/commit/3233beffcd97b713d96e5211b385cd678f263eb3))
+
 ## [0.18.72](https://github.com/rak200/workflow/compare/0.18.71...0.18.72) (2026-12-10)
 
 
