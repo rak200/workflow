@@ -120,10 +120,10 @@ job waits a median of 2 s for a runner, and a run uses 131 to 352 s of runner ti
 
 Alpine saves about 30% on PostgreSQL. MariaDB publishes no Alpine image.
 
-**Measured in the lab: what a database adds.** These come from
-[rak200/pipeline-lab](https://github.com/rak200/pipeline-lab)'s first three experiments, on 2026-12-02,
-with five jobs per configuration, all green. Each job copies the steps of `php.yml@2.20.1`'s matrix
-job, with the same action pins and the same `setup-php` inputs. Medians, with the range:
+**Measured in the lab: what a database adds.** These come from the lab's first four experiments, on
+2026-12-02, with five jobs per configuration, all green. Each job copies the steps of
+`php.yml@2.20.1`'s matrix job, with the same action pins and the same `setup-php` inputs. Medians,
+with the range:
 
 | Configuration | Job | Before the first step |
 | --- | --- | --- |
@@ -181,14 +181,15 @@ job, with the same action pins and the same `setup-php` inputs. Medians, with th
   stops at the first failure, so a slower database case would only run for a mutant the unit suite let
   through. That is an inference, and here there were none.
 
-Each experiment's method, numbers and raw records are in the lab:
-[e1](https://github.com/rak200/pipeline-lab/blob/master/results/e1-startup.md),
-[e2](https://github.com/rak200/pipeline-lab/blob/master/results/e2-readiness.md),
-[e3](https://github.com/rak200/pipeline-lab/blob/master/results/e3-database-job.md),
-[e4](https://github.com/rak200/pipeline-lab/blob/master/results/e4-docker-run.md),
-[e5](https://github.com/rak200/pipeline-lab/blob/master/results/e5-canaries.md),
-[e6](https://github.com/rak200/pipeline-lab/blob/master/results/e6-mutation.md) and
-[e7](https://github.com/rak200/pipeline-lab/blob/master/results/e7-repeat.md).
+Each experiment's method and numbers, and a line for every job it ran, are in
+[this proposal's folder](0001-databases-in-the-pipeline/README.md):
+[e1](0001-databases-in-the-pipeline/e1-startup.md),
+[e2](0001-databases-in-the-pipeline/e2-readiness.md),
+[e3](0001-databases-in-the-pipeline/e3-database-job.md),
+[e4](0001-databases-in-the-pipeline/e4-docker-run.md),
+[e5](0001-databases-in-the-pipeline/e5-canaries.md),
+[e6](0001-databases-in-the-pipeline/e6-mutation.md) and
+[e7](0001-databases-in-the-pipeline/e7-repeat.md).
 
 **Still to measure.** _Updated 2026-12-08: what e1 to e7 measured moved to the block above._
 Each of these can be read off the jobs API, which reports the start and end of every step.
@@ -257,8 +258,8 @@ library that executes SQL is one.
 
 ### The lab
 
-The measuring happens in a **temporary repository created for this study**,
-[rak200/pipeline-lab](https://github.com/rak200/pipeline-lab), public for now (open question 6):
+The measuring happens in a **temporary repository created for this study**, `pipeline-lab`, public for
+now (open question 6):
 
 - **It is outside the baseline.** It can carry any workflow without failing `Seeded files match the
   pinned scaffold`, including a copy of `php.yml` changed in place.
@@ -276,8 +277,13 @@ The measuring happens in a **temporary repository created for this study**,
   database cases, or a small suite that makes the same round trips.
 
 GitHub documents different hardware for the standard runners of public and private repositories, so
-a number measured in one does not transfer to the other (open question 6). When the study ends the
-lab is archived, not deleted (`REPOSITORY.md` §2).
+a number measured in one does not transfer to the other (open question 6). ~~When the study ends the
+lab is archived, not deleted (`REPOSITORY.md` §2).~~
+
+_Revised 2026-12-11._ The lab is deleted, and what it measured stays in
+[this proposal's folder](0001-databases-in-the-pipeline/README.md). `REPOSITORY.md` §2 archives a
+repository because deleting it breaks its consumers, its tags and the submodules that point at it,
+and the lab had none of them.
 
 ### Open questions
 
@@ -422,11 +428,11 @@ _Revised 2026-12-02: the measuring moved from a pilot in sql-builder to the lab.
    Every other repository's next bump then runs the off path on the real gate: the job skipped, and
    `ci / gate` green.
    _Built in rak200/.github#187 and released in 2.21.0. The lab's
-   [e8](https://github.com/rak200/pipeline-lab/blob/master/results/e8-php-yml.md) called it from that
-   branch, and the job and its canaries behaved. The command gained two flags. With
-   `--fail-on-empty-test-suite`, a repository on the variant with no database case fails. With
-   `--no-coverage`, a `phpunit.xml` that asks for a coverage report does not stop PHPUnit in a job
-   with no driver. `composer install` in the job is a gate too, so two canaries are owed, not one._
+   [e8](0001-databases-in-the-pipeline/e8-php-yml.md) called it from that branch, and the job and its
+   canaries behaved. The command gained two flags. With `--fail-on-empty-test-suite`, a repository on
+   the variant with no database case fails. With `--no-coverage`, a `phpunit.xml` that asks for a
+   coverage report does not stop PHPUnit in a job with no driver. `composer install` in the job is a
+   gate too, so two canaries are owed, not one._
 4. **rak200/workflow.** The `php-database` variant: `scaffold/php-database/ci.yml` passing the input,
    with rows in `scaffold/seeds.tsv` pointing at `php/` for everything else, as `php-config` does.
    `REPOSITORY.md` §1.3 names it, and `CONTINGENCIES.md` §3 says how to fire the new rule's canaries.
@@ -439,4 +445,5 @@ _Revised 2026-12-02: the measuring moved from a pilot in sql-builder to the lab.
    suite with no case in the group, and a `composer install` that fails in this job alone. Each
    turned `ci / gate` red with every other job green._
 6. **The private application** takes the variant once its onboarding gives it a suite.
-7. **The lab is archived** once step 5's canaries have run. _Done on 2026-12-11._
+7. ~~**The lab is archived**~~ **The lab is deleted** once step 5's canaries have run. _Revised
+   2026-12-11, as *The lab* says._

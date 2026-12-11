@@ -1,0 +1,240 @@
+experiment	run	configuration	repetition	conclusion	queue_s	job_s	init_containers_s	pull_s	health_wait_s	setup_php_s	composer_install_s	start_step_s	wait_step_s	mariadb_ready_s	postgres_ready_s	phpunit_s	mutation_s	mutants	killed	errors	code_coverage	covered_msi
+e1	46857388359	none	1	success	3	13	-	-	-	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	none	2	success	2	7	-	-	-	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	none	3	success	2	9	-	-	-	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	none	4	success	2	7	-	-	-	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	none	5	success	2	9	-	-	-	4	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	postgres-alpine	1	success	2	14	6	2.79	2.36	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	postgres-alpine	2	success	2	14	6	2.55	2.34	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	postgres-alpine	3	success	2	15	7	3.35	2.32	4	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	postgres-alpine	4	success	2	18	7	3.3	2.33	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	postgres-alpine	5	success	2	17	9	3.03	2.25	2	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	postgres-debian	1	success	1	20	11	4.77	2.32	2	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	postgres-debian	2	success	2	19	9	3.97	2.27	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	postgres-debian	3	success	2	17	8	4.31	2.34	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	postgres-debian	4	success	2	15	8	3.86	2.46	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	postgres-debian	5	success	2	17	8	4.42	2.33	4	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	mariadb	1	success	2	31	22	2.84	14.79	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	mariadb	2	success	2	31	21	4.06	13.4	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	mariadb	3	success	2	27	19	3.33	14.68	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	mariadb	4	success	2	29	19	3.76	14.4	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	mariadb	5	success	2	22	14	3.3	6.6	4	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	both-1s	1	success	2	25	11	2.71	2.19	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	both-1s	2	success	2	22	11	3.71	2.3	4	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	both-1s	3	success	2	26	18	3.53	6.11	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	both-1s	4	success	2	22	14	3.29	2.21	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	both-1s	5	success	2	23	14	3.4	2.22	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	both-5s	1	success	3	39	23	2.67	14.27	4	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	both-5s	2	success	3	43	29	4.27	14	4	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	both-5s	3	success	2	33	25	2.87	15.02	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	both-5s	4	success	2	33	17	2.72	8.02	3	-	-	-	-	-	-	-	-	-	-	-	-
+e1	46857388359	both-5s	5	success	2	34	23	3.62	14.39	4	-	-	-	-	-	-	-	-	-	-	-	-
+e2	46987226599	mariadb-health	1	success	2	28	11	2.74	6.9	3	-	-	1	15.3	-	-	-	-	-	-	-	-
+e2	46987226599	mariadb-health	2	success	2	17	10	2.81	6.26	3	-	-	0	10.02	-	-	-	-	-	-	-	-
+e2	46987226599	mariadb-health	3	success	3	28	13	2.72	6.94	4	-	-	0	15.27	-	-	-	-	-	-	-	-
+e2	46987226599	mariadb-health	4	success	2	24	13	3.63	6.18	4	-	-	0	10.92	-	-	-	-	-	-	-	-
+e2	46987226599	mariadb-health	5	success	2	22	13	2.9	6.6	3	-	-	0	10.45	-	-	-	-	-	-	-	-
+e2	46987226599	mariadb-step	1	success	2	18	6	2.92	0.23	3	-	-	4	7.93	-	-	-	-	-	-	-	-
+e2	46987226599	mariadb-step	2	success	1	15	6	2.35	0.36	3	-	-	0	4.35	-	-	-	-	-	-	-	-
+e2	46987226599	mariadb-step	3	success	2	13	5	2.89	0.3	3	-	-	0	4.86	-	-	-	-	-	-	-	-
+e2	46987226599	mariadb-step	4	success	2	12	4	2.85	0.3	3	-	-	1	4.78	-	-	-	-	-	-	-	-
+e2	46987226599	mariadb-step	5	success	2	16	4	3.32	0.28	4	-	-	3	7.62	-	-	-	-	-	-	-	-
+e2	46987226599	both-health	1	success	2	25	15	3.12	5.9	3	-	-	0	14.03	10.11	-	-	-	-	-	-	-
+e2	46987226599	both-health	2	success	2	23	12	3.55	2.29	4	-	-	0	11.05	6.39	-	-	-	-	-	-	-
+e2	46987226599	both-health	3	success	2	17	10	2.81	2.31	2	-	-	1	9.73	6	-	-	-	-	-	-	-
+e2	46987226599	both-health	4	success	2	24	14	3.6	2.27	2	-	-	1	11.25	5.71	-	-	-	-	-	-	-
+e2	46987226599	both-health	5	success	2	24	13	3.29	2.25	3	-	-	1	12.01	6.33	-	-	-	-	-	-	-
+e2	46987226599	both-step	1	success	2	24	12	3.85	0.22	4	-	-	0	10.9	5.08	-	-	-	-	-	-	-
+e2	46987226599	both-step	2	success	2	21	12	3.69	0.23	3	-	-	0	10.02	4.78	-	-	-	-	-	-	-
+e2	46987226599	both-step	3	success	3	20	7	2.71	0.15	4	-	-	0	8.34	4.82	-	-	-	-	-	-	-
+e2	46987226599	both-step	4	success	2	23	14	3.43	0.29	3	-	-	0	10.04	4.27	-	-	-	-	-	-	-
+e2	46987226599	both-step	5	success	2	20	9	3.64	0.27	4	-	-	0	9.33	5.05	-	-	-	-	-	-	-
+e3	46987235034	warm-cache	1	success	2	78	-	-	-	2	66	-	-	-	-	-	-	-	-	-	-	-
+e3	46987235034	db-health	1	success	1	35	12	2.77	2.25	2	10	-	0	23.57	18.6	0	-	-	-	-	-	-
+e3	46987235034	db-health	2	success	2	38	14	3.23	6.17	3	10	-	0	28.7	24.52	0	-	-	-	-	-	-
+e3	46987235034	db-health	3	success	1	44	23	2.84	15	2	8	-	0	33.86	30.37	1	-	-	-	-	-	-
+e3	46987235034	db-health	4	success	2	37	14	3.22	6.11	3	10	-	0	27.96	23.93	0	-	-	-	-	-	-
+e3	46987235034	db-health	5	success	2	37	14	3.22	2.26	3	10	-	0	24.41	19.16	0	-	-	-	-	-	-
+e3	46987235034	db-step	1	success	2	31	8	3.04	0.25	3	9	-	1	22.14	18.46	0	-	-	-	-	-	-
+e3	46987235034	db-step	2	success	1	39	13	3.1	0.24	4	9	-	1	25.31	19.95	0	-	-	-	-	-	-
+e3	46987235034	db-step	3	success	2	31	9	3.07	0.29	3	10	-	1	21.91	18.25	0	-	-	-	-	-	-
+e3	46987235034	db-step	4	success	2	39	14	3.75	0.27	3	10	-	0	24.01	18.59	0	-	-	-	-	-	-
+e3	46987235034	db-step	5	success	2	37	12	3.16	0.19	3	11	-	0	24.33	19.36	1	-	-	-	-	-	-
+e4	46989246724	warm-cache	1	success	2	23	-	-	-	3	10	-	-	-	-	-	-	-	-	-	-	-
+e4	46989246724	baseline	1	success	2	20	-	-	-	3	9	-	-	-	-	0	-	-	-	-	-	-
+e4	46989246724	baseline	2	success	3	25	-	-	-	3	10	-	-	-	-	1	-	-	-	-	-	-
+e4	46989246724	baseline	3	success	2	24	-	-	-	3	9	-	-	-	-	0	-	-	-	-	-	-
+e4	46989246724	baseline	4	success	2	19	-	-	-	3	9	-	-	-	-	0	-	-	-	-	-	-
+e4	46989246724	baseline	5	success	2	20	-	-	-	3	9	-	-	-	-	0	-	-	-	-	-	-
+e4	46989246724	db-docker-run	1	success	3	28	-	-	-	4	10	0	0	21.95	21.97	1	-	-	-	-	-	-
+e4	46989246724	db-docker-run	2	success	3	32	-	-	-	3	9	0	0	22.48	22.48	0	-	-	-	-	-	-
+e4	46989246724	db-docker-run	3	success	3	26	-	-	-	5	9	0	0	18.75	18.76	0	-	-	-	-	-	-
+e4	46989246724	db-docker-run	4	success	2	25	-	-	-	4	8	0	0	18.34	18.36	0	-	-	-	-	-	-
+e4	46989246724	db-docker-run	5	success	3	28	-	-	-	4	10	0	1	21.57	21.59	0	-	-	-	-	-	-
+e4	46989246724	db-services-step	1	success	3	46	10	2.75	0.2	3	8	-	1	30.95	26.88	0	-	-	-	-	-	-
+e4	46989246724	db-services-step	2	success	2	35	12	2.9	0.3	2	10	-	0	23.11	17.28	1	-	-	-	-	-	-
+e4	46989246724	db-services-step	3	success	2	29	7	2.83	0.29	3	9	-	0	19.34	15.78	0	-	-	-	-	-	-
+e4	46989246724	db-services-step	4	success	2	30	11	2.34	0.23	2	10	-	0	19.86	15.43	0	-	-	-	-	-	-
+e4	46989246724	db-services-step	5	success	3	38	13	3.65	0.25	4	8	-	0	23.29	17.61	0	-	-	-	-	-	-
+e5	48170235770	warm-cache	-	success	2	32	-	-	-	2	16	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	beside-green / matrix	-	success	15	25	-	-	-	3	12	0	0	-	-	0	-	-	-	-	-	-
+e5	48170235770	beside-green / database	-	success	3	34	-	-	-	5	12	0	0	-	-	1	-	-	-	-	-	-
+e5	48170235770	beside-green / gate	-	success	3	4	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	beside-failing-case / matrix	-	success	8	27	-	-	-	2	13	0	0	-	-	1	-	-	-	-	-	-
+e5	48170235770	beside-failing-case / database	-	failure	7	25	-	-	-	4	12	0	0	-	-	0	-	-	-	-	-	-
+e5	48170235770	beside-failing-case / gate	-	failure	2	3	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	beside-no-engines / matrix	-	success	32	20	-	-	-	2	10	0	0	-	-	1	-	-	-	-	-	-
+e5	48170235770	beside-no-engines / database	-	failure	14	41	-	-	-	3	11	0	20	-	-	0	-	-	-	-	-	-
+e5	48170235770	beside-no-engines / gate	-	failure	2	4	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	beside-no-dsn / matrix	-	success	9	22	-	-	-	3	11	0	0	-	-	0	-	-	-	-	-	-
+e5	48170235770	beside-no-dsn / database	-	failure	18	32	-	-	-	5	13	0	0	-	-	0	-	-	-	-	-	-
+e5	48170235770	beside-no-dsn / gate	-	failure	1	3	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	beside-off / matrix	-	success	9	21	-	-	-	3	10	0	0	-	-	1	-	-	-	-	-	-
+e5	48170235770	beside-off / database	-	skipped	0	0	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	beside-off / gate	-	success	3	4	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	inside-green / matrix	-	success	18	28	-	-	-	5	12	0	1	-	-	0	-	-	-	-	-	-
+e5	48170235770	inside-green / database	-	skipped	0	0	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	inside-green / gate	-	success	2	4	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	inside-failing-case / matrix	-	failure	15	24	-	-	-	6	10	0	0	-	-	1	-	-	-	-	-	-
+e5	48170235770	inside-failing-case / database	-	skipped	0	0	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	inside-failing-case / gate	-	failure	3	2	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	inside-no-engines / matrix	-	failure	16	42	-	-	-	3	11	0	20	-	-	0	-	-	-	-	-	-
+e5	48170235770	inside-no-engines / database	-	skipped	0	0	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	inside-no-engines / gate	-	failure	1	3	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	inside-no-dsn / matrix	-	failure	14	29	-	-	-	4	12	0	0	-	-	1	-	-	-	-	-	-
+e5	48170235770	inside-no-dsn / database	-	skipped	0	0	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	inside-no-dsn / gate	-	failure	2	3	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	inside-off / matrix	-	success	27	25	-	-	-	3	10	0	0	-	-	0	-	-	-	-	-	-
+e5	48170235770	inside-off / database	-	skipped	0	0	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	inside-off / gate	-	success	2	2	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e5	48170235770	verdict	-	success	1	3	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+e6	48174487688	warm-cache	-	success	2	24	-	-	-	3	12	-	-	-	-	-	-	-	-	-	-	-
+e6	48174487688	baseline	1	success	2	227	-	-	-	4	12	-	-	-	-	-	196	1732	1718	14	100	100
+e6	48174487688	baseline	2	success	2	189	-	-	-	3	12	-	-	-	-	-	164	1732	1715	17	100	100
+e6	48174487688	baseline	3	success	3	142	-	-	-	3	11	-	-	-	-	-	109	1732	1715	17	100	100
+e6	48174487688	db-coversnothing	1	success	2	172	-	-	-	4	11	0	0	-	-	-	149	1732	1715	17	100	100
+e6	48174487688	db-coversnothing	2	success	2	160	-	-	-	4	12	0	0	-	-	-	133	1732	1715	17	100	100
+e6	48174487688	db-coversnothing	3	success	3	146	-	-	-	4	11	0	0	-	-	-	114	1732	1718	14	100	100
+e6	48174487688	db-covers	1	success	3	148	-	-	-	3	10	0	0	-	-	-	113	1732	1715	17	100	100
+e6	48174487688	db-covers	2	success	2	178	-	-	-	5	13	0	0	-	-	-	148	1732	1718	14	100	100
+e6	48174487688	db-covers	3	success	2	170	-	-	-	4	10	0	1	-	-	-	148	1732	1715	17	100	100
+e7	48170244133	services	1	success	67	21	12	2.85	2.2	3	-	-	0	10.23	5.3	-	-	-	-	-	-	-
+e7	48170244133	services	2	success	41	26	14	2.07	6.19	2	-	-	0	16.34	12.21	-	-	-	-	-	-	-
+e7	48170244133	services	3	success	64	24	13	2.08	6.15	3	-	-	0	16.29	12.67	-	-	-	-	-	-	-
+e7	48170244133	services	4	success	2	24	15	3.06	2.26	4	-	-	0	12.9	6.59	-	-	-	-	-	-	-
+e7	48170244133	services	5	success	58	25	18	2.98	5.95	3	-	-	0	14.22	9.23	-	-	-	-	-	-	-
+e7	48170244133	services	6	success	2	22	11	2.08	2.16	3	-	-	0	13.09	9.12	-	-	-	-	-	-	-
+e7	48170244133	services	7	success	2	34	24	3.95	14.34	4	-	-	0	23.23	18.85	-	-	-	-	-	-	-
+e7	48170244133	services	8	success	2	23	15	3.06	6.26	2	-	-	1	14.03	10.08	-	-	-	-	-	-	-
+e7	48170244133	services	9	success	2	22	14	3.03	2.28	2	-	-	1	11.1	5.78	-	-	-	-	-	-	-
+e7	48170244133	services	10	success	2	22	14	3.24	2.22	3	-	-	0	10.95	5.69	-	-	-	-	-	-	-
+e7	48170244133	services	11	success	2	22	15	3.06	6.67	3	-	-	0	14.4	10.51	-	-	-	-	-	-	-
+e7	48170244133	services	12	success	2	22	14	3.15	2.24	2	-	-	0	10.51	5.5	-	-	-	-	-	-	-
+e7	48170244133	services	13	success	68	30	12	2.71	2.18	4	-	-	0	16.17	11.96	-	-	-	-	-	-	-
+e7	48170244133	services	14	success	2	25	16	2.55	2.26	2	-	-	0	14.36	5.89	-	-	-	-	-	-	-
+e7	48170244133	services	15	success	2	22	15	2.83	6.64	2	-	-	1	14.02	10.22	-	-	-	-	-	-	-
+e7	48170244133	services	16	success	2	27	16	4.39	2.23	3	-	-	0	12.04	5.81	-	-	-	-	-	-	-
+e7	48170244133	services	17	success	2	23	12	3.63	2.29	4	-	-	0	11	6.51	-	-	-	-	-	-	-
+e7	48170244133	services	18	success	2	23	15	3.09	6.77	3	-	-	0	14.63	10.7	-	-	-	-	-	-	-
+e7	48170244133	services	19	success	26	32	22	4.15	6.37	2	-	-	0	17.98	9.75	-	-	-	-	-	-	-
+e7	48170244133	services	20	success	2	30	19	3.37	6.22	3	-	-	0	16.3	10.01	-	-	-	-	-	-	-
+e7	48170244133	services	21	success	33	23	15	2.89	6.46	3	-	-	0	14.38	10.18	-	-	-	-	-	-	-
+e7	48170244133	services	22	success	46	24	15	3.18	2.21	3	-	-	0	11.42	5.92	-	-	-	-	-	-	-
+e7	48170244133	services	23	success	54	23	15	3.32	2.24	3	-	-	0	11.26	5.79	-	-	-	-	-	-	-
+e7	48170244133	services	24	success	45	23	13	3.33	2.2	2	-	-	1	11.05	5.45	-	-	-	-	-	-	-
+e7	48170244133	services	25	success	31	26	15	3.5	2.46	4	-	-	0	13.25	7.52	-	-	-	-	-	-	-
+e7	48170244133	services	26	success	62	27	19	3.1	6.46	3	-	-	0	14.84	9.62	-	-	-	-	-	-	-
+e7	48170244133	services	27	success	64	22	15	2.82	6.66	3	-	-	0	14.18	10.42	-	-	-	-	-	-	-
+e7	48170244133	services	28	success	2	25	17	2.69	5.87	2	-	-	1	14.46	9.33	-	-	-	-	-	-	-
+e7	48170244133	services	29	success	46	21	13	2.82	6.21	3	-	-	0	13.41	9.78	-	-	-	-	-	-	-
+e7	48170244133	services	30	success	2	25	15	3.93	2.2	2	-	-	1	11.57	5.68	-	-	-	-	-	-	-
+e7	48170244133	services	31	success	41	25	17	2.56	6.37	3	-	-	0	14.77	9.86	-	-	-	-	-	-	-
+e7	48170244133	services	32	success	60	26	16	3.69	6.47	3	-	-	0	14.76	10.27	-	-	-	-	-	-	-
+e7	48170244133	services	33	success	38	27	18	2.9	6.68	2	-	-	0	14.92	9.89	-	-	-	-	-	-	-
+e7	48170244133	services	34	success	52	21	13	3	2.27	2	-	-	0	10.67	5.5	-	-	-	-	-	-	-
+e7	48170244133	services	35	success	58	35	25	6.92	6.14	3	-	-	0	16.98	9.92	-	-	-	-	-	-	-
+e7	48170244133	services	36	success	30	26	11	2.7	2.16	3	-	-	0	13.32	9.53	-	-	-	-	-	-	-
+e7	48170244133	services	37	success	62	22	12	3.65	2.32	2	-	-	0	10.89	6	-	-	-	-	-	-	-
+e7	48170244133	services	38	success	49	24	14	3.63	2.24	3	-	-	0	11.87	6.17	-	-	-	-	-	-	-
+e7	48170244133	services	39	success	50	22	14	2.85	6.32	2	-	-	0	13.77	9.99	-	-	-	-	-	-	-
+e7	48170244133	services	40	success	29	22	14	2.93	2.26	3	-	-	0	11.32	5.66	-	-	-	-	-	-	-
+e7	48170244133	services	41	success	52	27	14	3.21	2.22	3	-	-	0	11.68	6	-	-	-	-	-	-	-
+e7	48170244133	services	42	success	47	21	14	2.86	6.08	2	-	-	1	13.37	9.68	-	-	-	-	-	-	-
+e7	48170244133	services	43	success	51	23	15	3.04	6.33	2	-	-	1	13.88	10.05	-	-	-	-	-	-	-
+e7	48170244133	services	44	success	61	22	14	3.06	6.24	3	-	-	0	13.81	9.98	-	-	-	-	-	-	-
+e7	48170244133	services	45	success	44	23	16	2.91	6.56	2	-	-	1	14.5	10.32	-	-	-	-	-	-	-
+e7	48170244133	services	46	success	41	19	12	2.74	2.28	2	-	-	0	10.25	5.34	-	-	-	-	-	-	-
+e7	48170244133	services	47	success	38	21	11	3.57	2.34	3	-	-	0	10.98	6.66	-	-	-	-	-	-	-
+e7	48170244133	services	48	success	68	26	17	3.66	2.25	3	-	-	1	12.71	7	-	-	-	-	-	-	-
+e7	48170244133	services	49	success	48	21	14	2.84	6.28	2	-	-	0	13.43	9.71	-	-	-	-	-	-	-
+e7	48170244133	services	50	success	37	23	14	3.11	2.21	3	-	-	0	10.97	5.71	-	-	-	-	-	-	-
+e7	48170244133	services	51	success	49	25	15	3.08	6.44	3	-	-	1	14.41	10.39	-	-	-	-	-	-	-
+e7	48170244133	services	52	success	71	29	18	3	6.35	3	-	-	0	16.15	11.03	-	-	-	-	-	-	-
+e7	48170244133	services	53	success	44	22	14	2.91	2.21	2	-	-	0	10.61	5.31	-	-	-	-	-	-	-
+e7	48170244133	services	54	success	73	26	15	3.84	2.26	4	-	-	0	12.05	6.45	-	-	-	-	-	-	-
+e7	48170244133	services	55	success	44	21	14	2.76	6.62	2	-	-	1	14	10.21	-	-	-	-	-	-	-
+e7	48170244133	services	56	success	66	27	19	2.81	7.48	3	-	-	0	16.05	10.97	-	-	-	-	-	-	-
+e7	48170244133	services	57	success	53	19	11	2.47	2.22	2	-	-	0	9.64	4.96	-	-	-	-	-	-	-
+e7	48170244133	services	58	success	2	23	15	3.19	6.45	3	-	-	0	14.2	10.22	-	-	-	-	-	-	-
+e7	48170244133	services	59	success	2	23	14	2.81	2.22	3	-	-	0	11.2	5.7	-	-	-	-	-	-	-
+e7	48170244133	services	60	success	48	22	14	2.74	2.29	2	-	-	0	11.19	5.91	-	-	-	-	-	-	-
+e7	48170244133	docker-run	1	success	1	21	-	-	-	4	-	1	13	17.16	12.82	-	-	-	-	-	-	-
+e7	48170244133	docker-run	2	success	20	19	-	-	-	4	-	0	8	13.13	9.2	-	-	-	-	-	-	-
+e7	48170244133	docker-run	3	success	26	13	-	-	-	4	-	0	5	10.17	8.16	-	-	-	-	-	-	-
+e7	48170244133	docker-run	4	success	27	24	-	-	-	4	-	0	15	19.53	14.5	-	-	-	-	-	-	-
+e7	48170244133	docker-run	5	success	21	18	-	-	-	4	-	0	10	14.36	11.34	-	-	-	-	-	-	-
+e7	48170244133	docker-run	6	success	1	17	-	-	-	4	-	0	8	12.84	8.51	-	-	-	-	-	-	-
+e7	48170244133	docker-run	7	success	25	19	-	-	-	3	-	0	11	15.49	12.37	-	-	-	-	-	-	-
+e7	48170244133	docker-run	8	success	29	21	-	-	-	4	-	0	12	16.82	12.99	-	-	-	-	-	-	-
+e7	48170244133	docker-run	9	success	1	22	-	-	-	4	-	0	13	17.79	13.15	-	-	-	-	-	-	-
+e7	48170244133	docker-run	10	success	20	24	-	-	-	4	-	0	13	18.05	13.02	-	-	-	-	-	-	-
+e7	48170244133	docker-run	11	success	1	18	-	-	-	4	-	0	10	14.83	12.22	-	-	-	-	-	-	-
+e7	48170244133	docker-run	12	success	15	20	-	-	-	3	-	0	7	13.22	9.69	-	-	-	-	-	-	-
+e7	48170244133	docker-run	13	success	2	21	-	-	-	4	-	0	11	15.47	11.34	-	-	-	-	-	-	-
+e7	48170244133	docker-run	14	success	2	22	-	-	-	5	-	0	12	17.46	12.72	-	-	-	-	-	-	-
+e7	48170244133	docker-run	15	success	26	16	-	-	-	4	-	0	8	12.73	7.9	-	-	-	-	-	-	-
+e7	48170244133	docker-run	16	success	2	19	-	-	-	3	-	0	11	14.69	12.28	-	-	-	-	-	-	-
+e7	48170244133	docker-run	17	success	2	16	-	-	-	3	-	0	3	11.46	8.14	-	-	-	-	-	-	-
+e7	48170244133	docker-run	18	success	24	19	-	-	-	3	-	0	5	11.8	8.68	-	-	-	-	-	-	-
+e7	48170244133	docker-run	19	success	26	20	-	-	-	3	-	0	6	13.65	9.12	-	-	-	-	-	-	-
+e7	48170244133	docker-run	20	success	26	21	-	-	-	4	-	0	13	17.86	12.93	-	-	-	-	-	-	-
+e7	48170244133	docker-run	21	success	2	22	-	-	-	4	-	0	15	19.44	13.9	-	-	-	-	-	-	-
+e7	48170244133	docker-run	22	success	2	18	-	-	-	4	-	0	8	12.2	9.08	-	-	-	-	-	-	-
+e7	48170244133	docker-run	23	success	26	20	-	-	-	4	-	0	12	16.37	12.54	-	-	-	-	-	-	-
+e7	48170244133	docker-run	24	success	2	20	-	-	-	5	-	0	12	17.01	8.55	-	-	-	-	-	-	-
+e7	48170244133	docker-run	25	success	2	17	-	-	-	4	-	0	9	13.45	8.61	-	-	-	-	-	-	-
+e7	48170244133	docker-run	26	success	26	16	-	-	-	3	-	0	6	11.57	8.45	-	-	-	-	-	-	-
+e7	48170244133	docker-run	27	success	2	17	-	-	-	4	-	0	7	11.9	8.27	-	-	-	-	-	-	-
+e7	48170244133	docker-run	28	success	2	24	-	-	-	5	-	0	15	20.13	13.89	-	-	-	-	-	-	-
+e7	48170244133	docker-run	29	success	21	18	-	-	-	4	-	0	8	12.59	9.17	-	-	-	-	-	-	-
+e7	48170244133	docker-run	30	success	24	25	-	-	-	4	-	0	16	20.73	12.58	-	-	-	-	-	-	-
+e7	48170244133	docker-run	31	success	2	18	-	-	-	4	-	0	10	14.65	7.91	-	-	-	-	-	-	-
+e7	48170244133	docker-run	32	success	2	16	-	-	-	3	-	0	9	13.04	7.3	-	-	-	-	-	-	-
+e7	48170244133	docker-run	33	success	2	23	-	-	-	5	-	0	13	18.88	13.44	-	-	-	-	-	-	-
+e7	48170244133	docker-run	34	success	26	21	-	-	-	4	-	0	11	15.98	8.24	-	-	-	-	-	-	-
+e7	48170244133	docker-run	35	success	69	18	-	-	-	4	-	0	9	14.1	12.28	-	-	-	-	-	-	-
+e7	48170244133	docker-run	36	success	27	23	-	-	-	4	-	1	13	18.28	14.35	-	-	-	-	-	-	-
+e7	48170244133	docker-run	37	success	26	26	-	-	-	4	-	0	17	22.07	18.74	-	-	-	-	-	-	-
+e7	48170244133	docker-run	38	success	28	18	-	-	-	3	-	0	10	13.83	10.11	-	-	-	-	-	-	-
+e7	48170244133	docker-run	39	success	26	18	-	-	-	4	-	0	9	14.03	9.09	-	-	-	-	-	-	-
+e7	48170244133	docker-run	40	success	27	20	-	-	-	5	-	1	11	16.22	13.07	-	-	-	-	-	-	-
+e7	48170244133	docker-run	41	success	20	17	-	-	-	4	-	0	8	12.97	8.73	-	-	-	-	-	-	-
+e7	48170244133	docker-run	42	success	26	19	-	-	-	4	-	0	10	14.86	12.44	-	-	-	-	-	-	-
+e7	48170244133	docker-run	43	success	21	18	-	-	-	5	-	0	7	12.21	8.98	-	-	-	-	-	-	-
+e7	48170244133	docker-run	44	success	71	21	-	-	-	4	-	0	6	13.85	10.83	-	-	-	-	-	-	-
+e7	48170244133	docker-run	45	success	3	22	-	-	-	4	-	0	12	16.48	12.55	-	-	-	-	-	-	-
+e7	48170244133	docker-run	46	success	2	21	-	-	-	4	-	0	11	15.98	7.84	-	-	-	-	-	-	-
+e7	48170244133	docker-run	47	success	69	23	-	-	-	5	-	0	13	18.66	13.23	-	-	-	-	-	-	-
+e7	48170244133	docker-run	48	success	24	20	-	-	-	4	-	0	12	16.18	11.84	-	-	-	-	-	-	-
+e7	48170244133	docker-run	49	success	24	20	-	-	-	3	-	0	11	15.36	12.44	-	-	-	-	-	-	-
+e7	48170244133	docker-run	50	success	22	15	-	-	-	4	-	0	7	11.34	8.41	-	-	-	-	-	-	-
+e7	48170244133	docker-run	51	success	69	21	-	-	-	4	-	0	11	15.84	12.21	-	-	-	-	-	-	-
+e7	48170244133	docker-run	52	success	72	19	-	-	-	3	-	0	6	12.9	9.07	-	-	-	-	-	-	-
+e7	48170244133	docker-run	53	success	71	15	-	-	-	4	-	0	6	11.09	7.36	-	-	-	-	-	-	-
+e7	48170244133	docker-run	54	success	22	20	-	-	-	4	-	0	12	16.53	12.8	-	-	-	-	-	-	-
+e7	48170244133	docker-run	55	success	70	18	-	-	-	4	-	0	10	14.21	10.49	-	-	-	-	-	-	-
+e7	48170244133	docker-run	56	success	72	20	-	-	-	5	-	0	10	15.77	12.14	-	-	-	-	-	-	-
+e7	48170244133	docker-run	57	success	26	18	-	-	-	4	-	0	10	14.48	9.35	-	-	-	-	-	-	-
+e7	48170244133	docker-run	58	success	69	21	-	-	-	4	-	0	11	16.11	12.69	-	-	-	-	-	-	-
+e7	48170244133	docker-run	59	success	24	22	-	-	-	4	-	0	12	16.29	9.16	-	-	-	-	-	-	-
+e7	48170244133	docker-run	60	success	27	20	-	-	-	5	-	0	9	15.17	8.73	-	-	-	-	-	-	-
