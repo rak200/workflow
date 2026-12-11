@@ -322,6 +322,12 @@ _All seven are answered in the Decision below._
 _Decided on 2026-12-09._ **Option 2, a variant, with the databases in a job of their own beside the
 matrix** (open question 7).
 
+_Implemented on 2026-12-11._ rak200/.github#187 added the job, rak200/workflow#248 the variant, and
+rak200/sql-builder#103 moved the first consumer to it. rak200/sql-builder#110 then made the job fail
+on purpose on the real gate. In its first nine green runs there the job took a median of 41 s
+(31–48), against 66 s (61–77) for `PHP 8.4`, and it was never the longest job, so it adds nothing to
+the gate's path. Nothing has failed it but what that canary planted.
+
 **The design.**
 
 - **`php.yml` gains a `database` job**, switched on by a boolean input, `databases`, that only the new
@@ -424,10 +430,13 @@ _Revised 2026-12-02: the measuring moved from a pilot in sql-builder to the lab.
 4. **rak200/workflow.** The `php-database` variant: `scaffold/php-database/ci.yml` passing the input,
    with rows in `scaffold/seeds.tsv` pointing at `php/` for everything else, as `php-config` does.
    `REPOSITORY.md` §1.3 names it, and `CONTINGENCIES.md` §3 says how to fire the new rule's canaries.
-   Released.
+   Released. _Built in rak200/workflow#248 and released in 0.18.72._
 5. **rak200/sql-builder** moves to the variant. Its database cases carry the `database` group, read
    the contract's variables and skip without them, which rak200/sql-builder#30 already asks for. A
    canary pull request verifies it on the real gate: a database case made to fail turns `ci / gate`
    red, and so does a case that reads a variable the job does not export, because it skips.
+   _Done in rak200/sql-builder#103. The canary, rak200/sql-builder#110, fired both, and two more: a
+   suite with no case in the group, and a `composer install` that fails in this job alone. Each
+   turned `ci / gate` red with every other job green._
 6. **The private application** takes the variant once its onboarding gives it a suite.
-7. **The lab is archived** once step 5's canaries have run.
+7. **The lab is archived** once step 5's canaries have run. _Done on 2026-12-11._
