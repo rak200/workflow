@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.75](https://github.com/rak200/workflow/compare/0.18.74...0.18.75) (2026-12-25)
+
+
+### Documentation
+
+* RFC 0001 names PostgreSQL 18, the version its database job runs ([#258](https://github.com/rak200/workflow/issues/258)) ([d26ea97](https://github.com/rak200/workflow/commit/d26ea97985e1607ff13a1cbbad4484a7f821ab13))
+
 ## [0.18.74](https://github.com/rak200/workflow/compare/0.18.73...0.18.74) (2026-12-25)
 
 
