@@ -341,7 +341,7 @@ the gate's path. Nothing has failed it but what that canary planted.
 - **It runs on the floor PHP version**, the first of `php-versions`, as every single-run step does. It
   restores the Composer cache under the key the matrix's floor leg and `mutation` already share:
   `composer install` took 66 s cold and 10 s warm (e3).
-- **It starts `mariadb:11.8` and `postgres:17-alpine` as services**, with 1 s health checks, and
+- **It starts `mariadb:12.3` and `postgres:17-alpine` as services**, with 1 s health checks, and
   exports the variables of the contract below. Then it runs `composer test -- --group database
   --fail-on-skipped`: the suite's own verb, given arguments the way the matrix gives it
   `--coverage-clover`.
@@ -383,12 +383,17 @@ each (e7).
 
 **The open questions.**
 
-1. **Engines and versions: one of each**, `mariadb:11.8` and `postgres:17-alpine`, the stack
-   rak200/sql-builder#22 and the lab ran. The two defects in *Motivation* are PDO's, not a server
-   version's. A floor version would exercise sql-builder's base dialects, but every version below its
-   split, at MariaDB 10.5 and PostgreSQL 15, is past its upstream end of life: MariaDB 10.4 since June
-   2024, PostgreSQL 14 since November 2026. Each version added would also be one more job in every
-   burst. If a consumer comes to need one, it becomes a matrix on the database job.
+1. **Engines and versions: one of each**, `mariadb:12.3` and `postgres:17-alpine`. The two defects in
+   *Motivation* are PDO's, not a server version's. A floor version would exercise sql-builder's base
+   dialects, but every version below its split, at MariaDB 10.5 and PostgreSQL 15, is past its
+   upstream end of life: MariaDB 10.4 since June 2024, PostgreSQL 14 since November 2026. Each version
+   added would also be one more job in every burst. If a consumer comes to need one, it becomes a
+   matrix on the database job.
+
+   _Revised 2026-12-25._ The job started on `mariadb:11.8`, which with PostgreSQL 17 is the stack
+   rak200/sql-builder#22 and the lab ran, so everything this proposal measured ran on 11.8. Since
+   rak200/.github#198 it runs 12.3, the current long-term release, for rak200/migrations#23, which
+   takes MariaDB from 12.3 only.
 2. **The DSN contract**, the same in every consumer:
    - `TEST_MARIADB_DSN` and `TEST_POSTGRES_DSN`, each a PDO DSN, such as
      `mysql:host=127.0.0.1;port=3306;dbname=test` and its `pgsql:` counterpart;
