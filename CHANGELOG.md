@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.74](https://github.com/rak200/workflow/compare/0.18.73...0.18.74) (2026-12-25)
+
+
+### Documentation
+
+* RFC 0001 names MariaDB 12.3, the version its database job runs ([#255](https://github.com/rak200/workflow/issues/255)) ([9f426aa](https://github.com/rak200/workflow/commit/9f426aa14cb4663db68bd8ffbc78ab703360bf75))
+
 ## [0.18.73](https://github.com/rak200/workflow/compare/0.18.72...0.18.73) (2026-12-11)
 
 
